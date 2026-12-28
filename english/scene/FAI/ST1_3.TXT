@@ -1,0 +1,10 @@
+# Faintear, during Stage 1
+Ver'mith 00|"In combat?"
+Ver'mith 01|"A unit we have on record.|Presumably it reached this planet|by the same route during the transfer."
+Ver'mith 02|"Unforeseen event."
+Ver'mith 00|"Response?"
+Ver'mith 01|"Activate the excavated unit.|Apply feedback from the captured parts.|Some functions are unavailable."
+Ver'mith 02|"After activation, we request its deployment."
+Ver'mith 00|"Request approved. Send combat data to the rear."
+Ver'mith 01|"Acknowledged."
+Faintear|"Small fry, just small fry. I'll scatter you all!"

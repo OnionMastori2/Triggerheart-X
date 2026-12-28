@@ -1,0 +1,6 @@
+# Faintear, Stage 1: her copy
+Imitate|"Not bad.|But you won't have it that easy with me."
+Faintear|"?! Hey, you!! ...Who are you?!"
+Imitate|"Shoot her."
+Faintear|"...This is the worst. I don't believe it!"
+Faintear|"You shot first. I won't hold back!!"

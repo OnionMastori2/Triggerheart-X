@@ -1,0 +1,6 @@
+# Faintear, the boss of Stage 4
+Faintear|"You two go on ahead.|I'll take care of this one."
+Crueltear|"Don't push yourself to the limit. It's a bad habit."
+Exelica|"Um, good luck!"
+Faintear|"Now then, a core that's still regenerating.|Let's see how strong it is."
+Faintear|"Come on, bring it!"

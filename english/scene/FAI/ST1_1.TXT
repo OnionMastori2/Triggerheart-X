@@ -1,0 +1,4 @@
+# Faintear, during Stage 1 (shown in the game's own talk window)
+Faintear|"Those two went on ahead...|My sensors ought to be picking them up by now."
+Faintear|"A little further and I'll catch up."
+Faintear|"But first, maybe I'll crush|the noisy ones along the way!"

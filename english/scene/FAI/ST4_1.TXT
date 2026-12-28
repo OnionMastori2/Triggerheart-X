@@ -1,0 +1,6 @@
+# Faintear, during Stage 4
+Faintear|"...So you two have had it rough.|But even if you're not fully regenerated,|there are two of you. What's the holdup?"
+Crueltear|"Destroying the core is a given,|but I want to deal with as many|of the lower units as we can."
+Exelica|"For the Earth's sake."
+Faintear|"Hmmm...|Did you find something precious here?"
+Crueltear|"Yes. I'll tell you about it later."

@@ -1,0 +1,2 @@
+# Faintear, the last boss is beaten (after a continue)
+Imitate|"...Gah!!"

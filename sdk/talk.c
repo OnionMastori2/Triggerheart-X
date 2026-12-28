@@ -26,11 +26,12 @@ int gain_q12(int vol);                  /* sdk/mwsnd.c: a volume in tenths of a 
 #define ROOM       (11u * 0x840u)
 #define VOLUME     0x8C29C4ACu          /* sound volume, tenths of a dB, 0 or less */
 #define OWN_VOICE  0x7000u
+#define FF_LAST    16                  /* the Dreamcast's portraits of the copy: FF00-FF16; the PS2 has more */
 void SH4_CALL f_8C18C53C(Sh4Ctx *c);    /* stop a voice or music(player) */
 int scene_available(const char *who, const char *name);
 
 /* The game's script -> the PS2's scenes, each with the pages to show (":1-4") if not all.
- * who: 0 Exelica, 1 Crueltear, 2 both. */
+ * who: 0 Exelica, 1 Crueltear, 2 both, 3 Faintear (for the game she is Crueltear: her numbers). */
 typedef struct { unsigned char id, who; const char *scenes; } Map;
 static const Map s_map[] = {
     { 0, 0, "ST1_1 ST1_2 ST1_3" }, { 1, 0, "ST1_9 ST1_10" }, { 2, 0, "ST1_13 ST1_14" },
@@ -49,13 +50,26 @@ static const Map s_map[] = {
     { 26, 0, "T_BS_ED3" }, { 27, 0, "T_BS_ED4:1-3" }, { 67, 0, "T_BS_ED4:4" },
     { 48, 1, "N_BS_OP1" }, { 49, 1, "N_BS_OP2" }, { 51, 1, "N_BS_ED1" }, { 50, 1, "N_BS_ED2" }, { 55, 1, "N_BS_ED3" },
     { 57, 1, "HIMEI T_BS_OP1:1" }, { 56, 1, "T_BS_OP1:2" }, { 53, 1, "T_BS_ED1" },
+
+    { 30, 3, "ST1_1 ST1_3" }, { 31, 3, "ST1_9 ST1_10" }, { 32, 3, "ST1_9 ST1_10" }, { 33, 3, "ST1_13 ST1_14" }, { 34, 3, "ST2_6" },
+    { 38, 3, "ST2_1" }, { 39, 3, "ST3_1" }, { 40, 3, "ST3_5 ST3_6" }, { 41, 3, "ST3_7 ST3_8 ST3_9 ST3_10" }, { 42, 3, "ST3_7 ST3_8 ST3_9 ST3_10" },
+    { 43, 3, "ST4_1" }, { 0xFF, 3, "ST4_6" }, { 44, 3, "ST5_1" }, { 45, 3, "ST5_3" }, { 46, 3, "ST5_3" }, { 68, 3, "ST5_4" },
+    { 64, 3, "ST5_5:1" }, { 65, 3, "ST5_5:2-3" }, { 47, 3, "ST5_6" },
+    { 48, 3, "N_BS_OP1" }, { 49, 3, "N_BS_OP2" }, { 51, 3, "N_BS_ED1" }, { 50, 3, "N_BS_ED2" }, { 55, 3, "N_BS_ED3 N_BS_ED4" },
+    { 57, 3, "N_BS_OP1" }, { 56, 3, "N_BS_OP2" }, { 53, 3, "T_BS_ED1" },
+    { 0xE0, 3, "ST1_4" }, { 0xE1, 3, "ST3_2" }, { 0xE2, 3, "ST4_2" }, { 0xE3, 3, "ST5_2" },
 };
+/* Talks of Faintear's that only the PS2 version starts, by the stage's clock (2A7CF0-2A8B20 there): 0xE0 + n */
+static const struct { unsigned char stage; unsigned short time; } s_timed[4] = { { 1, 0x1B8A }, { 3, 0x1D1A }, { 4, 0x3264 }, { 5, 0x18CE } };
+int faintear_playing(void);             /* sdk/faintear.c */
+int guest_playing(void);                /* the same: she or Onion Mastori */
+void SH4_CALL f_8C180B64(Sh4Ctx *c);    /* start talk(script) */
 #define AFTER_ST2  0x100                /* the talks after the second and fourth boss, which the game never calls */
 #define AFTER_ST4  0x101
 
 /* ---- a scene file ---------------------------------------------------------------- */
 typedef struct { int fd, n; uint8_t *dir; } File;
-#define FILES  3
+#define FILES  4
 #define PAGES  64
 #define VOICES 6
 typedef struct { unsigned char n, file; unsigned short v[VOICES]; } Page;
@@ -204,10 +218,10 @@ static void english(const char *t, const char *e)
 static int lead(int c) { return (c >= 0x81 && c < 0xA0) || (c >= 0xE0 && c < 0xFD); }
 static void face_tag(const char *tag, int num)
 {
-    static const char *const kind[][2] = { { "FACE_EXE", "EF" }, { "FACE_CRU", "CF" }, { "FACE_IMI", "FF" }, { "FACE_NEW", "@N" }, { "FACE_END_EXE", "EFE" }, { "FACE_END_CRU", "CFE" } };
+    static const char *const kind[7][2] = { { "FACE_EXE", "EF" }, { "FACE_CRU", "CF" }, { "FACE_IMI", "FF" }, { "FACE_NEW", "@N" }, { "FACE_END_EXE", "EFE" }, { "FACE_END_CRU", "CFE" }, { "FACE_FAI", "@O" } };
     int i;
-    for (i = 0; i < 6; i++) if (!strcmp(tag, kind[i][0])) {
-        strcpy(s_face, i == 1 && num > 14 ? "@C" : kind[i][1]);
+    for (i = 0; i < 7; i++) if (!strcmp(tag, kind[i][0])) {
+        strcpy(s_face, i == 1 && num > 14 ? "@C" : i == 2 && num > FF_LAST ? "@F" : kind[i][1]);
         i = (int)strlen(s_face);
         s_face[i] = (char)('0' + num / 10); s_face[i + 1] = (char)('0' + num % 10); s_face[i + 2] = 0;
         return;
@@ -296,10 +310,12 @@ static int build(int id)
     int from[FILES], to[FILES];
     int names = 0, k;
     if (!SH4_IS_RAM(play) || !SH4_IS_RAM(talk) || RD32(play + 0xAC) != 2) return 0;
-    who = RD32(play + 44) != 0; w = who ? "CRU" : "EXE";
+    who = RD32(play + 44) != 0;
+    if (who && faintear_playing()) who = 3;
+    w = who == 3 ? "FAI" : who ? "CRU" : "EXE";
     if (id == AFTER_ST2) id = who ? 34 : 4;
     else if (id == AFTER_ST4) id = who ? 0xFF : 12;
-    for (i = 0; i < sizeof s_map / sizeof *s_map; i++) if (s_map[i].id == id && (s_map[i].who == who || s_map[i].who == 2)) m = &s_map[i];
+    for (i = 0; i < sizeof s_map / sizeof *s_map; i++) if (s_map[i].id == id && (s_map[i].who == who || (s_map[i].who == 2 && who != 3))) m = &s_map[i];
     if (!m) return 0;
     for (p = m->scenes; *p && names < FILES; names++) {
         for (k = 0; *p && *p != ' ' && *p != ':'; ) name[names][k++] = *p++;
@@ -312,7 +328,7 @@ static int build(int id)
     clip_stop(CLIP_VOICE);
     close_all();
     s_pages = 0; s_wide = g_alt ? 34 : 19;
-    strcpy(s_face, who ? "CF00" : "EF00");
+    strcpy(s_face, who == 3 ? "@O00" : who ? "CF00" : "EF00");
     s_out = RD32(talk + 4 * SCRIPT); s_end = s_out + ROOM;
     if (!SH4_IS_RAM(s_out) || !SH4_IS_RAM(s_end)) return 0;
     outs("~ST;\r\n~WO;\r\n");
@@ -337,9 +353,13 @@ static int talking(void) { uint32_t t = RD32(TALK); return SH4_IS_RAM(t) && RD32
 static uint32_t s_wait;                         /* "stage cleared", held back until the talk is over */
 static int s_after;                             /* the stage whose closing talk has been shown */
 
+static int s_timed_shown, s_timed_go;
+
 void h_talk_start(Sh4Ctx *c, Sh4Fn original)    /* 8C180B64(id) */
 {
+    if (s_timed_go) { original(c); return; }
     if (!talking() && build((int)R(4))) R(4) = SCRIPT;
+    else if (guest_playing() && R(4) < SCRIPT) return;          /* Crueltear's words aren't theirs */
     original(c);
 }
 
@@ -393,7 +413,7 @@ static void portrait(uint16_t *o, char kind, int num)   /* 128 x 256, RGB565 */
     Tim *t = (Tim *)calloc(1, sizeof *t);
     char name[32];
     int fd = plat_file_open_override("ENHANCED\\SCENE\\FACES.BIN"), n, i, x, y;
-    strcpy(name, kind == 'C' ? "CRU\\CUT_CF00.TM2" : "OTHER\\CUT_NF00.TM2");
+    strcpy(name, kind == 'C' ? "CRU\\CUT_CF00.TM2" : kind == 'O' ? "OFAI\\CUT_OF00.TM2" : kind == 'F' ? "FAI\\CUT_FF00.TM2" : "OTHER\\CUT_NF00.TM2");
     n = (int)strlen(name) - 6;
     name[n] = (char)('0' + num / 20); name[n + 1] = (char)('0' + num / 2 % 10);
     memset(o, 0, 2 * PIXELS);
@@ -467,6 +487,15 @@ void h_play_frame(Sh4Ctx *c, Sh4Fn original)            /* 8C194FE0: each frame 
         s_was = busy;
     }
     if (s_wait && !busy) { WR32(s_wait, 2); s_wait = 0; }
+    if (faintear_playing()) {
+        uint32_t play = RD32(PLAY_DATA);
+        int i;
+        for (i = 0; i < 4; i++) if (RD32(play + 40) == s_timed[i].stage && RD32(play + 0xAC) == 2 && RD32(play + 12) == 1) {
+            uint32_t t = RD32(play + 4);
+            if (t < s_timed[i].time) s_timed_shown = 0;
+            else if (!s_timed_shown && !busy && t < s_timed[i].time + 600u) { s_timed_shown = 1; if (build(0xE0 + i)) { R(4) = SCRIPT; s_timed_go = 1; f_8C180B64(c); s_timed_go = 0; } }
+        }
+    }
     original(c);
 }
 

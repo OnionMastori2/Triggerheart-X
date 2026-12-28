@@ -1,0 +1,9 @@
+# Faintear, Stage 5: her copy is beaten
+Imitate|"Ngh... Ah..."
+Faintear|"...Haha. You... lose!"
+Imitate|"Aah... Ngh...!"
+Faintear|(She really is built like me.|To think they could copy this much.|Just how capable are the Ver'mith?|Or do we share some kind of technology...?)
+Faintear|"You're too much like me.|Were you made from my Triggerheart parts?"
+Imitate|"...What if I was?!"
+Crueltear|"That must be a control core on her forehead."
+Exelica|"The part that makes her obey?"

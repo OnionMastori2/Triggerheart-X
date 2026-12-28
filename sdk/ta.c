@@ -82,10 +82,13 @@ unsigned long g_scenes_dropped, g_renders_skipped;
 
 void ta_list_init(void) { s_new_scene = 1; }
 
+int faintear_frame(void);               /* sdk/faintear.c: keeps her voice going */
+
 int ta_scene_ready(void)
 {
     uint32_t alloc = g_pvrregs[0x140 / 4];            /* TA_ALLOC_CTRL: object size per list, 0 = list not used */
     unsigned lists = 0, i;
+    faintear_frame();
     for (i = 0; i < TA_LISTS; i++) if ((alloc >> (4 * i)) & 3) lists++;
     if (s_frame.blocks && !s_pending && s_frame.lists_ended >= lists) return 1;
     g_renders_skipped++;

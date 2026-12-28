@@ -30,7 +30,7 @@ extern int g_alt;                       /* 1 = English */
 
 typedef struct { char type; int num; long offset; uint32_t size, packed; } Item;
 typedef struct { int num, w, h, used; uint8_t *rgb; } Piece;     /* a picture, 24-bit */
-typedef struct { int piece, color, slot, x, y, a, out, wait, dist, speed; } Sprite;   /* a: 0-16; piece -1: plain color */
+typedef struct { int piece, color, slot, x, y, a, out, wait, dist, speed, total; } Sprite;   /* a: 0-16; piece -1: plain color */
 typedef struct { short x, y; int born; unsigned short glyph; char name; } Cell;      /* glyph: of the font sheet, or 0x8000 | ASCII */
 
 typedef struct {
@@ -168,6 +168,24 @@ static Sprite *sprite(int slot, int piece, int x, int y)
     s->dirty = 1;
     return q;
 }
+/* A picture that moves up by dist: at once when fast, else after it has faded in (31DD80,
+ * 31DF90, 31E240 of the PS2 program). A tall picture comes in pieces, the lower ones later
+ * in the script: they join the ones already moving, or they would slide over them. */
+static void scroll(int slot, int piece, int x, int y, int dist, int speed)
+{
+    Sprite *q = sprite(slot, piece, x, y);
+    int i, n = (int)(q - s->sprite);
+    q->total = q->dist = dist;
+    q->speed = speed == 1 ? 2 : speed ? speed : 1;
+    q->wait = speed == 1 ? 150 : speed == 8 ? 0 : 67;
+    for (i = 0; i < n; i++) {
+        const Sprite *o = &s->sprite[i];
+        if (!o->out && o->total == dist && o->speed == q->speed && o->slot != slot) {
+            q->wait = o->wait; q->dist = o->dist; q->y -= dist - o->dist;
+            break;
+        }
+    }
+}
 static void plain(int color) { Sprite *q; fade_slots(0, 8); q = sprite(0, -1, 0, 0); q->color = color; }
 
 static void step_sprites(void)
@@ -185,7 +203,7 @@ static void step_sprites(void)
             s->dirty = 1;
             if (q->a <= 0) continue;
         }
-        if (q->dist > 0 && ++q->wait > 60) { int d = q->speed < q->dist ? q->speed : q->dist; q->y -= d; q->dist -= d; s->dirty = 1; }
+        if (q->dist > 0 && --q->wait < 0) { int d = q->speed < q->dist ? q->speed : q->dist; q->y -= d; q->dist -= d; s->dirty = 1; }
         if (j != i) s->sprite[j] = *q;
         j++;
     }
@@ -350,7 +368,7 @@ static void run(int fast)
         }
         else if (!strncmp(tag, "SCROLL", 6)) {
             int k = piece_load(arg[0], 0);
-            if (k >= 0) { Sprite *q = sprite((tag[6] - '1') & 7, k, arg[1], arg[2]); q->dist = arg[3]; q->speed = arg[4] ? arg[4] : 1; if (arg[2] >= 448) q->wait = 60; }
+            if (k >= 0) scroll((tag[6] - '1') & 7, k, arg[1], arg[2], arg[3], arg[4]);
         }
         else if (is(tag, "DELETE_CG")) fade_slots(arg[0] * 4 - 4, arg[0] * 4);
         else if (is(tag, "BLACK") || is(tag, "BLACK2")) plain(0);

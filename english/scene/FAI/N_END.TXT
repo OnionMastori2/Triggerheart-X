@@ -1,0 +1,12 @@
+# Faintear, ending after a continue
+Skiltor|"Hmm.|Well, two or three, it's much the same, isn't it?"
+Carna|"Um... I wonder about that."
+Faintear|"So these two are the precious 'beings'|you said you had on Earth?"
+Exelica|"Yes."
+Faintear|"Mmm, what a clear sky.|The energy Earth gets from its star|is about the same as on our planet."
+Crueltear|"It is.|...Will the day come when we can go home to C.H.I.L.D.A.?"
+Exelica|"...I don't know."
+Faintear|"Oh, there you go again,|getting all gloomy, you two!"
+Faintear|"Come on, cheer up, both of you."
+Faintear|"No point worrying. It'll be ages and ages|before we reach our operating limits."
+Faintear|"By then it'll all work out somehow, I'm sure.|...It's not just my shots.|My hunches always hit the mark too."

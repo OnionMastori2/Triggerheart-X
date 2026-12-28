@@ -1,0 +1,4 @@
+# Faintear, the last boss
+Imitate|"Waaaaah!!"
+Faintear|"I was still talking.|Nobody likes a girl with no patience!!"
+Faintear|"Do I have to blow you away|before you'll listen?!|Then here I come!"

@@ -1,0 +1,5 @@
+# Faintear, Stage 5
+Exelica|"I'll cover you! Leave the combat drones around us to me."
+Crueltear|"Faintear!"
+Faintear|"I've got this."
+Imitate|"Tch, you're all in my way!!!"

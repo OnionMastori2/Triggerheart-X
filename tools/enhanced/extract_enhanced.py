@@ -7,13 +7,16 @@ Media\data\xbox\enhanced\T<nn>.ADX, nn being the Dreamcast track each one replac
 The sound data is copied as it is; only the ADX header is written in the older form the
 Dreamcast's player knows. The anime opening is copied as OPENING.SFD,
 the gallery as GALLERY*.BIN, GALLERY.ADX and CG\*.BIN, all unchanged.
-The story scenes go to SCENE (see scenes.py). Delete the folder to go back to a build without the extras.
+The story scenes go to SCENE (see scenes.py). Faintear, as a player: FAINTEAR.BIN (faintear.py),
+and this port's guest, Onion Mastori, who borrows her motions: ONION.BIN (onion.py). Delete the folder to go back to a build without the extras.
 """
 import os
 import shutil
 import struct
 import sys
 
+import faintear
+import onion
 import scenes
 
 # PS2 file -> Dreamcast track (AFS index), loops. The XBLA release has the same
@@ -116,6 +119,8 @@ def main():
             f.seek(at[0] * 2048)
             return f.read(at[1])
         print("Story: %d scenes" % scenes.extract(read, lambda folder: names(f, folder), out))
+        print("Faintear: %.1f MB" % (faintear.extract(read, out) / 1e6))
+        print("Onion Mastori: %.1f MB" % (onion.extract(read, out) / 1e6))
     # our English text for the scenes, for the English version
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "english", "scene")
     for who in scenes.WHO:
@@ -127,4 +132,5 @@ def main():
     print("Done. Rebuild the project so the new files go on the disc image.")
 
 
-main()
+if __name__ == "__main__":
+    main()

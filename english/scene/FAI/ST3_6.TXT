@@ -1,0 +1,8 @@
+# Faintear, Stage 3: her copy
+Exelica|"It's that unit!!"
+Faintear|"Here comes the worst of them... All right."
+Faintear|"G'llQuard, G'llTous, are you ready?!"
+Imitate|"Was I too fast for you to see last time?|I'll shoot you once more."
+Exelica|"Faintear!"
+Faintear|"I'll deal with this one.|Exelica,|watch every direction and make sure|the Ver'mith don't get in the way!"
+Exelica|"Yes!!"

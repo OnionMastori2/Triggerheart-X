@@ -91,11 +91,23 @@ def unpack(d, size):
     return bytes(o[:size])
 
 
-def scene(prog, who, stem, data):
-    """The .SCN file, and what the script asks for that isn't there."""
+# The PS2 shows Faintear's PST1_OP and PST1_ED during a short prologue stage that isn't ported:
+# they get the opening's picture of the Carnadyne, and its music, to be shown right after it.
+BACKDROP = "<EXE_PU><CG1 26 0 0><CG2 27 0 112><CG3 28 0 224><CG4 29 0 336>"
+
+
+def scene(prog, who, stem, data, behind=None):
+    """The .SCN file, and what the script asks for that isn't there. behind: the scene archive
+    with the pictures of BACKDROP"""
     files = archive(prog, data)
     d, size, packed = files[stem + ".TXT"]
     script = (unpack(d, size) if packed else d).decode("cp932", "replace")
+    if behind:
+        script = BACKDROP + script
+        d = script.encode("cp932", "replace")
+        files[stem + ".TXT"] = d, len(d), False
+        for n, f in archive(prog, behind).items():
+            files.setdefault(n, f)
     items, missing = [("T", 0, stem + ".TXT"), ("I", 0, stem + ".INC"), ("F", 0, stem + ".TM2")], []
     wanted = set()
     for tag in re.findall(r"<([^>]*)>", script):
@@ -134,7 +146,8 @@ def extract(read, listing, out, log=print):
         os.makedirs(os.path.join(out, "SCENE", folder), exist_ok=True)
         for part in "012":
             for f in listing("EVENT/%s%s" % (folder, part)):
-                data, missing = scene(prog, who, f[:-4].upper(), read("EVENT/%s%s/%s" % (folder, part, f)))
+                behind = read("EVENT/FAI0/%s" % f.upper().replace(f[:-4].upper(), "ST1_OP")) if folder == "FAI" and f.upper().startswith("PST1") else None
+                data, missing = scene(prog, who, f[:-4].upper(), read("EVENT/%s%s/%s" % (folder, part, f)), behind)
                 for m in missing:
                     log("   %s %s: no %s %d (%s)" % (folder, f, m[0], m[1], m[2]))
                 with open(os.path.join(out, "SCENE", folder, f[:-4].upper() + ".SCN"), "wb") as o:

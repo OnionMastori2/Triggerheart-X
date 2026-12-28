@@ -1,0 +1,6 @@
+# Faintear, the boss of Stage 3
+Faintear|"You're slow."
+Exelica|"Be careful! It's a core."
+Faintear|"Leave the front to me.|You take the little ones that split off."
+Exelica|"Yes!"
+Faintear|"I'm aiming right down the middle!"

@@ -42,6 +42,8 @@ No game data belongs in the repository. The extracted disc, the recompiled code 
 
 ## Credits
 
+- Niigi Gorgeous Blue and Shikigami no Shiro II: Alfa System. Nothing of that game is in this repository.
+- Onion Mastori: character by OnionMastori2; his voice clips are from the MUGEN character Pororo by GTFoxN6Y0899, who is fine with this use.
 - Warashi, for the game. The English translation is a fan patch credited in its executable to Josh (hasnopants).
 - Team-Resurgent for RXDK. The recompiler and SDK layer come from CCS-Tomoyo-X.
 - Noto Sans CJK JP (SIL Open Font License), for the stand-in console font.
@@ -55,3 +57,13 @@ With your own *Triggerheart Exelica Enhanced* (PS2, SLPM-55052) disc image:
     python tools/enhanced/extract_enhanced.py "Triggerheart Exelica Enhanced (Japan).iso" Media
 
 Then rebuild. Options > AUDIO TYPE gets STEREO / ENHANCED and MONAURAL / ENHANCED, which play the PS2's new arrangements and its anime opening (skip with Start or A). The main menu gets GALLERY, the PS2 version's artwork: L and R triggers change the character, A shows a picture (Left/Right for the others, Up/Down on the tall ones), B goes back. Story Mode gets the PS2's scenes before Stages 1 to 5 (A: next, B: hide the text, Start: skip) and its talks during the stages, with its voices (shot button: next, Start: skip); also with the last boss, and its illustrated endings: one if you used a continue, another if you didn't. In English a scene is shown once it is translated: the text is in `english/scene`, one line per page, checked with `tools/enhanced/scene_text.py`. On by default once the files are there. Without the files (delete `Media/data/xbox/enhanced`) the build is the original game.
+
+Faintear can be chosen on the character select screen (all modes): right of Crueltear, or left of Exelica. She has her own model, animations and pictures, her own laser (LASER F), speed, bomb and voice. Enemies are tougher against her, as on the PS2, and she has her own stage clear pictures and place in the rankings. Which scores are hers is kept in a small save of its own (`FAINTEAR.DAT`); without the extras they show as Crueltear's. In Story Mode she has her own story: scenes, talks and both endings, in Japanese with our English translation. The PS2's short prologue stage isn't ported; its two talks are shown before Stage 1.
+
+A fourth character comes with the extras: **Onion Mastori**, a guest of this port and OnionMastori2's own character. He is left of Exelica on the select screen, in Arcade, Arranged and Training. His weapon, BUBBLE, takes after the bubble shot of Radirgy: large bubbles go straight up and cling to an enemy, wearing it away, while small ones drift out to the sides and burst. He is a little quicker than the others. He has his own model, pictures, voice and place in the rankings, and flies with Faintear's motions, which is why he needs the PS2 disc's files. His model and pictures are made by code in `tools/onion`.
+
+A fifth character, **Niigi Gorgeous Blue** from *Shikigami no Shiro II*, needs your own Dreamcast disc of that game as well (the folder with the .gdi):
+
+    python tools/enhanced/niigi.py "Shikigami no Shiro II (JP)" Media
+
+Then rebuild. She is directly left of Exelica, in Arcade, Arranged and Training. Her weapon, HALO, works as in her own game: tap the shot button for rows of three halos that spread as they rise; hold it and she lifts her cat, whose umbrella wears down what it touches and stops bullets. The circle around her shows how much of the umbrella is used up. Let go and she tosses the cat back onto her back. Her bomb adds a storm of pens. Model, motions, pictures, shots and voice come from the disc; without it (or without `NIIGI.BIN`) she isn't there.

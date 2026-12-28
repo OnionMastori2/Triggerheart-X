@@ -21,11 +21,12 @@ int g_clip_gain = 256;                  /* of 256 */
 
 static long be(const uint8_t *p) { return (long)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]; }
 
-static void fill(Clip *c)
+static void fill(Clip *c, unsigned most)
 {
+    unsigned end = c->wr + most;
     short out[1152];
     int n, i;
-    while (!c->ended && RING - (c->wr - c->rd) > 1200) {
+    while (!c->ended && RING - (c->wr - c->rd) > 1200 && (int)(end - c->wr) > 0) {
         if (c->ahx) {
             if (!(n = ahx_decode(c->ahx, out))) { c->ended = 1; break; }
         } else {
@@ -65,7 +66,7 @@ int clip_start(int which, uint8_t *d, long len)
         if (d[18] == 4 && c->at >= 0x40 && be(d + 0x24) == 1) { c->loop_at = be(d + 0x2C); c->loop_end = be(d + 0x34); }
         if (c->loop_at >= c->loop_end || c->loop_end > len) c->loop_end = 0;
     }
-    fill(c);
+    fill(c, which == CLIP_PLAYER ? 2304 : RING);
     c->on = 1;
     plat_audio_lock(); s_clip[which] = c; plat_audio_unlock();
     return 1;
@@ -86,7 +87,7 @@ int clip_playing(int which)
     return c && !(c->ended && c->wr - c->rd < 2);
 }
 
-void clips_pump(void) { int i; for (i = 0; i < CLIPS; i++) if (s_clip[i]) fill(s_clip[i]); }
+void clips_pump(void) { int i; for (i = 0; i < CLIPS; i++) if (s_clip[i]) fill(s_clip[i], i == CLIP_PLAYER ? 1152 : RING); }
 
 void clips_mix(int *acc, int frames, int out_rate)
 {

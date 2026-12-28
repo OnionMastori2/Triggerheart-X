@@ -31,7 +31,7 @@ int scene_play(const char *who, const char *name);
 int scene_available(const char *who, const char *name);
 
 /* clips.c: voices and effects over the music of sdk/movie.h */
-enum { CLIP_VOICE, CLIP_SE, CLIPS };
+enum { CLIP_VOICE, CLIP_SE, CLIP_PLAYER, CLIPS };    /* CLIP_PLAYER: Faintear in the game; decoded a little every frame */
 int  clip_start(int which, uint8_t *data, long len);    /* ADX or AHX; takes over (frees) data */
 void clip_stop(int which);
 int  clip_playing(int which);

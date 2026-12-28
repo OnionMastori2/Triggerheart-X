@@ -1,0 +1,12 @@
+# Faintear, the last boss is beaten (after a continue)
+Exelica|"She can still move?!|...But the Ver'mith's control is gone."
+Crueltear|"An aftereffect of the control...|Twisted hostility is driving her.|Let's concentrate our fire, all three.|Then we get out at full speed!"
+Faintear|"No. Let me do it."
+Crueltear|"What...?"
+Faintear|(She's only a copy.|No different from the Ver'mith. My enemy!)
+Faintear|(But I'm a weapon too.)
+Faintear|(Which means...|deep down I'm the same as her...? Even me.)
+Faintear|(I hate this fight, facing a twisted version of myself.|...But.)
+Faintear|"It's over for you.|I'm still the faster one!"
+Imitate|"Die!!"
+Faintear|"Full load!!"

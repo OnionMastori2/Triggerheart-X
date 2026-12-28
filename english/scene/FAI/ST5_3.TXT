@@ -1,0 +1,9 @@
+# Faintear, Stage 5: her copy
+Imitate|"...All of you together. Welcome."
+Faintear|"I'm honored you came to meet us.|But|I'd be more touched if you just stepped aside."
+Imitate|"No way."
+Faintear|"...Disarm right now.|Then kneel before me, and I'll go a little easy on you."
+Imitate|"Haah?!"
+Imitate|"From what I see, I've got more power than you."
+Faintear|"You don't have much of an eye, do you?|Don't get cocky!"
+Faintear|"...I'll show you|what a Triggerheart can really do!"

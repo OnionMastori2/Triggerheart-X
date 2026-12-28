@@ -1,0 +1,5 @@
+# Faintear, the last boss is beaten (after a continue)
+Imitate|"Dammit... I won't lose... to someone like you...!"
+Faintear|"Admit that you lost.|The control core on your forehead...|No, you yourself should be almost shut down."
+Imitate|"Who has?! Don't mock me!!"
+Imitate|"I won't let any of you three get awaaay!|I'm... I'm...!!"

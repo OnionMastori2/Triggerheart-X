@@ -1,0 +1,7 @@
+# Faintear, after the boss of Stage 3
+Exelica|"Well done, Faintear."
+Faintear|"You can praise me more, you know.|I like being praised."
+Exelica|"U-Um, well..."
+Faintear|"You're an honest one. Let's hurry."
+Exelica|"Yes! I'll hurry. Full thrust!"
+Faintear|"You really are honest."

@@ -1,0 +1,5 @@
+# Faintear, the last boss is beaten (after a continue)
+Faintear|"...That's the difference in skill."
+Faintear|"Sorry to keep you waiting.|...Let's go, you two!|Thrusters at full!!"
+Crueltear|"Right!"
+Exelica|"Yes!"

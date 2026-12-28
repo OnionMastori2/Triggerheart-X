@@ -33,13 +33,14 @@ static int s_rate;
 int g_music_volume = 256;               /* of 256 */
 
 int talk_clips(void);
+int faintear_clips(void);
 /* snd_mix's audio thread, in place of the game's sound (audio lock held). */
 int movie_mix(int *acc, int frames, int out_rate)
 {
     const short *ring = s_ring;
     unsigned step;
     int f;
-    if (!ring) { if (talk_clips()) clips_mix(acc, frames, out_rate); return 0; }     /* voices over the game's sound (sdk/talk.c) */
+    if (!ring) { if (talk_clips() || faintear_clips()) clips_mix(acc, frames, out_rate); return 0; }     /* voices over the game's sound (sdk/talk.c, sdk/faintear.c) */
     clips_mix(acc, frames, out_rate);
     if (!s_rate) return 1;                                  /* not started: silence */
     step = (unsigned)(((unsigned long long)s_rate << 16) / (unsigned)out_rate);

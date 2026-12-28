@@ -53,3 +53,8 @@ Media/data/xbox/enhanced/
 *.iso
 *.tgz
 *.gz
+
+# made from the PS2 disc (tools/onion/rig.py), and by the tools there
+tools/onion/rig.json
+tools/onion/*.so
+tools/onion/*.png
