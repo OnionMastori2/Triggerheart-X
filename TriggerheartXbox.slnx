@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x86" />
+    <Platform Name="Xbox" />
+  </Configurations>
+  <Project Path="TriggerheartXbox.vcxproj" Id="5b0f6c1e-2c0a-4d53-9a77-7e58e1d2a9c4">
+    <BuildType Solution="Debug|x86" Project="Release" />
+    <Platform Solution="Debug|x86" Project="Xbox" />
+  </Project>
+</Solution>

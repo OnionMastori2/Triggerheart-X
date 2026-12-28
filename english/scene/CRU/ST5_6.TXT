@@ -1,0 +1,13 @@
+# Crueltear, during Stage 5 (shown in the game's own talk window)
+Imitate|"D-Dammit... another one...?!"
+Crueltear|"Exelica!"
+Exelica|"Crueltear, are you hurt?!"
+Imitate|"Ngh... ah..."
+Crueltear|"It's just as I told you."
+Crueltear|"It's not only about specs.|You don't trust your own units, do you?|You can't win like that."
+Imitate|"......"
+Crueltear|"I'm not like you. Neither is Exelica."
+Crueltear|"We win!"
+Crueltear|"All that's left is the core.|Exelica, are you all right?"
+Exelica|"Yes."
+Crueltear|"That's my little sister."

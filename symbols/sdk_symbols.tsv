@@ -1,0 +1,133 @@
+address	name	library	notes
+8C010000	startup	startup	manual
+8C010068	startup_main	startup	manual
+8C01009C	startup_init_sections	startup	manual
+8C01098A	km_init?	KAMUI2	manual
+8C02244E	km_init_core	KAMUI2	manual
+8C0225A0	km_write_pvr_reg	KAMUI2	manual
+8C0225AA	km_read_pvr_reg	KAMUI2	manual
+8C024320	kmSetBorderColor	KAMUI2	manual
+8C028E60	km_wait_vblank	KAMUI2	manual
+8C028F00	km_hw_init	KAMUI2	manual
+8C02C7E0	sy_wait_vblank	Shinobi	manual
+8C02DDDA	gdFsInit	Shinobi	manual
+8C02F14C	gdFsCreateDirhn?	Shinobi	manual
+8C02F158	gdFsChangeDir	Shinobi	manual
+8C02F170	gdFsClose	Shinobi	manual
+8C02F1A8	gdFsGetFileSize	Shinobi	manual
+8C02F1C2	gdFsGetFileSctSize	Shinobi	manual
+8C02F1F6	gdFsSeek	Shinobi	manual
+8C02F242	gdFsTell	Shinobi	manual
+8C02F29A	gdFsRead	Shinobi	manual
+8C02F400	gdFsReqRd32	Shinobi	manual
+8C02F720	gdFsGetStat	Shinobi	manual
+8C02F738	gdfs_get_num_tr	Shinobi	manual
+8C02F74E	gdfs_stop_tr	Shinobi	manual
+8C02F994	gdfs_init	Shinobi	manual
+8C02FA10	gdfs_change_dir	Shinobi	manual
+8C02FA52	gdfs_find	Shinobi	manual
+8C02FA68	gdFsOpen	Shinobi	manual
+8C030D34	sy_cache_config	Shinobi	manual
+8C031578	sy_cache_invalidate	Shinobi	manual
+8C031700	sy_irq_register?	Shinobi	manual
+8C0323B0	sy_exception_init	Shinobi	manual
+8C0329D2	syMalloc	Shinobi	manual
+8C0329DC	syFree?	Shinobi	manual
+8C032DB0	sy_mmu_map	Shinobi	manual
+8C032EC0	sy_sq_mmu_setup	Shinobi	manual
+8C03302C	sy_rtc_init?	Shinobi	manual
+8C0333F0	sy_rtc_get?	Shinobi	manual
+8C03347C	sy_rtc_read	Shinobi	manual
+8C033D78	sy_g2_copy	Shinobi	manual
+8C033F2C	sy_g2dma_init	Shinobi	manual
+8C034348	sy_subsystem_init?	Shinobi	manual
+8C03441C	sy_hw_init_regs	Shinobi	manual
+8C0344AC	sy_hw_init?	Shinobi	manual
+8C03AD70	sy_thread_switch	Shinobi	manual
+8C03AF70	sy_thread_switch_irq	Shinobi	manual
+8C03B074	sy_thread_create?	Shinobi	manual
+8C03B328	sy_av_region_init	Shinobi	manual
+8C03B50C	sy_cable_detect	Shinobi	manual
+8C03B5D4	sy_set_border_and_sync	Shinobi	manual
+8C03B628	cri_cvfs_setup	CRI CVFS	manual
+8C03B660	cri_gd_device_if	CRI CVFS	manual
+8C03BF8A	cvFsOpen	CRI CVFS	manual
+8C03DF0C	sy_modem_detect	Shinobi	manual
+8C03EA4C	sdMemBlkCreate	Manatee sd	self
+8C03F4E4	sdMemBlkTransfer	Manatee sd	self
+8C03F6E0	sdMemBlkGetStat	Manatee sd	callee
+8C03F910	sdMemBlkSetPrm	Manatee sd	callee
+8C040634	sdMoveSndMemToWrkMem	Manatee sd	callee
+8C040748	sdSndMemAllocateBank	Manatee sd	callee
+8C040AF0	sd_aram_read32	CRI/Manatee	manual
+8C043BEC	sdPstmClosePort	Manatee sd	callee
+8C043BF8	sdPstmGetCurAdr	Manatee sd	callee
+8C043C04	sdPstmOpenPort	Manatee sd	callee
+8C043EA0	sdPstmPlay	Manatee sd	callee
+8C043F2C	sdPstmSetPan	Manatee sd	callee
+8C043F38	sdPstmSetPitch	Manatee sd	callee
+8C043F44	sdPstmSetUseCh	Manatee sd	callee
+8C043F5C	sdPstmStop	Manatee sd	callee
+8C0442F8	sdDrvInit	CRI/Manatee	manual
+8C044660	sdSysFlushHostCmd	Manatee sd	self
+8C044BEA	mwSndOpenPort	CRI MW sound	self
+8C044F96	mwSndClosePort	CRI MW sound	self
+8C0450BC	mwSndPlay	CRI MW sound	self
+8C04510C	mwSndStop	CRI MW sound	self
+8C045146	mwSndSetNumChan	CRI MW sound	self
+8C045208	mwSndGetPlayPos	CRI MW sound	self
+8C0452B4	mwSndSetVol	CRI MW sound	self
+8C045352	mwSndSetPan	CRI MW sound	self
+8C045564	mwSndSetExPrm	CRI MW sound	self
+8C045604	mwSndTrns	CRI MW sound	self
+8C04573A	mwSndTrns__dup1	CRI MW sound	dup
+8C04578A	mwSndGetTrnsStat	CRI MW sound	self
+8C046334	mwRnaCreate	CRI MW sound	self
+8C0466F2	mwlRnaAddWrPos	CRI MW sound	self
+8C0469D0	mwlRnaStartTrans	CRI MW sound	self
+8C046F9C	mwRnaDiscardData	CRI MW sound	self
+8C04727C	mwRnaSetNumChan	CRI MW sound	self
+8C04748C	mwRnaSetFx	CRI MW sound	self
+8C04B356	ADXT_EntryAfs	CRI ADX	self
+8C04BF1E	ADXSTM_OpenFnameRang	CRI ADX	self
+8C04BF7A	ADXSTM_OpenFnameRangeExRt	CRI ADX	self
+8C04BFD6	ADXSTM_OpenFnameEx__dup1	CRI ADX	dup
+8C04C048	ADXSTM_OpenFnameEx	CRI ADX	self
+8C04CCCC	ADXT_SetOutPan	CRI ADX	self
+8C04D368	ADXT_StartAfs	CRI ADX	self
+8C04D3F8	ADXT_StartFname	CRI ADX	self
+8C04D4DA	ADXT_StartMemIdx	CRI ADX	self
+8C04D5D4	adxt_trap_entry	CRI ADX	self
+8C04D9B0	adxt_stat_decinfo	CRI ADX	self
+8C04E746	adxf_ChkPrmPt	CRI ADX	self
+8C04E832	ADXF_LoadPartition__dup1	CRI ADX	dup
+8C04E9CC	ADXF_LoadPartition	CRI ADX	self
+8C04EB70	ADXF_LoadPartitionNw	CRI ADX	self?
+8C04ECA0	ADXF_GetPtStat	CRI ADX	self
+8C04EE0A	ADXF_LoadPartition__dup2	CRI ADX	dup
+8C04F028	ADXF_Open__dup1	CRI ADX	dup
+8C04F09A	ADXF_Open	CRI ADX	self
+8C04F398	adxf_read_sj32	CRI ADX	self
+8C04F42C	ADXF_ReadSj32	CRI ADX	self
+8C04F4C6	ADXF_ReadNw32	CRI ADX	self
+8C04F5B2	ADXF_Stop	CRI ADX	self
+8C04F708	ADXF_Seek	CRI ADX	self
+8C04F790	ADXF_Tell	CRI ADX	self
+8C04F7D0	ADXF_GetFsizeSct	CRI ADX	self
+8C04F7EC	ADXF_GetFsizeByte	CRI ADX	self
+8C04F808	ADXF_GetNumReqSct	CRI ADX	self
+8C04F838	ADXF_GetNumReadSct	CRI ADX	self
+8C04F854	ADXF_GetStat	CRI ADX	self
+8C04FA7A	ADXF_SetReqRdSct	CRI ADX	self
+8C04FAC8	LSC_Create	CRI LSC	self
+8C05B29C	crt_longjmp	C runtime + game framework	manual
+8C05B404	memset	C runtime	manual
+8C05B4B0	crt_setjmp	C runtime + game framework	manual
+8C05B518	__divls	C runtime	manual
+8C05B5CC	__divlu	C runtime	manual
+8C05B6C4	__modls	C runtime	manual
+8C05B78C	__modlu	C runtime	manual
+8C05B844	crt_movstr	C runtime + game framework	manual
+8C05B850	crt_movstr_odd	C runtime + game framework	manual
+8C05EDF8	main	game	manual
+8C05F5E4	run_global_constructors	game framework	manual

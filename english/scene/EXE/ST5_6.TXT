@@ -1,0 +1,6 @@
+# Exelica, during Stage 5 (shown in the game's own talk window)
+Imitate|"N-No way... I... I can't..."
+Exelica|"Crueltear!"
+Crueltear|"Give it up! The fight is over.|Now we destroy the core.|Exelica, are you all right?"
+Exelica|"Yes, more or less."
+Crueltear|"That's my little sister."

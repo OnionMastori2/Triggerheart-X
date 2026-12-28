@@ -1,0 +1,43 @@
+address	hook	notes
+8C1870B0	h_config_screen	button config screen: rows in Xbox order (sdk/xbox_menu.c)
+8C0C80D0	h_role_get0	role of button A
+8C0C8170	h_role_set0	set the role of button A
+8C0C80E4	h_role_get1	role of button B
+8C0C8184	h_role_set1	set the role of button B
+8C0C80F8	h_role_get2	role of button C
+8C0C8198	h_role_set2	set the role of button C
+8C0C810C	h_role_get3	role of button X
+8C0C81AC	h_role_set3	set the role of button X
+8C0C8120	h_role_get4	role of button Y
+8C0C81C0	h_role_set4	set the role of button Y
+8C0C8134	h_role_get5	role of button Z
+8C0C81D4	h_role_set5	set the role of button Z
+8C0C8148	h_role_get6	role of button L
+8C0C81E8	h_role_set6	set the role of button L
+8C0C815C	h_role_get7	role of button R
+8C0C81FC	h_role_set7	set the role of button R
+8C04E832	h_load_partition	CRI ADXF_LoadPartition: tried again when it fails (sdk/loading.c)
+8C04AFFE	h_cri_error	CRI error message (r4): kept for the stop screen (sdk/loading.c)
+8C04C384	h_adxstm_exec	CRI ADXSTM: one stream's step, with interrupts held off (sdk/loading.c)
+8C04D368	h_adxt_start_afs	CRI ADXT_StartAfs: the Enhanced music when chosen (sdk/enhanced.c)
+8C18C6E4	h_play_loop	play a looping track: remembered (sdk/enhanced.c)
+8C18C71C	h_play_once	play a track once (sdk/enhanced.c)
+8C1860F8	h_options_screen	options menu (sdk/enhanced.c)
+8C0C8044	h_set_audio	set the audio type: more choices with the Enhanced music (sdk/enhanced.c)
+8C18C3E8	h_apply_audio	apply the audio type (sdk/enhanced.c)
+8C181E58	h_main_menu	main menu: a GALLERY row with the Enhanced files (sdk/enhanced.c)
+8C1814D0	h_menu_code	main menu, after the cursor step: GALLERY's place (sdk/enhanced.c)
+8C0EE114	h_print_wide	print, horizontal screen: main menu rows (sdk/enhanced.c)
+8C0EE02C	h_print_tall	print, vertical screen: main menu rows (sdk/enhanced.c)
+8C194AD0	h_game_start	start of a stage: Story Mode's scenes of the PS2 version (sdk/enhanced.c)
+8C02AFE0	h_callback	Ninja's callbacks; number 7 runs over and over while the game waits for the display: rest there (sdk/idle.c)
+8C01CC48	h_nj_light	Ninja: transform and light a list of vertices (sdk/njfast.c)
+8C01C7E4	h_nj_strip_uv	Ninja: textured strips to the TA (sdk/njfast.c)
+8C01B444	h_nj_strip	Ninja: untextured strips to the TA (sdk/njfast.c)
+8C0141DC	h_nj_points	Ninja: points as TA sprites, for particles (sdk/njfast.c)
+8C180B64	h_talk_start	start a talk: the PS2 version's when there is one (sdk/talk.c)
+8C18CBE8	h_talk_voice_index	talk: a voice's number from its name (sdk/talk.c)
+8C18C754	h_talk_voice	talk: play a voice (sdk/talk.c)
+8C180C74	h_talk_face	talk: load a portrait by name (sdk/talk.c)
+8C194FE0	h_play_frame	each frame of a game: voices of the PS2's talks (sdk/talk.c)
+8C0C6410	h_set_state	set the play state: talks after stages 2 and 4 (sdk/talk.c)

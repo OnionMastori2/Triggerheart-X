@@ -1,0 +1,10 @@
+# Crueltear, during Stage 3 (shown in the game's own talk window)
+Imitate|"Heeey, long time no see! Miss me? How've you been?"
+Imitate|"Shooting everything down again, huh?|You sure don't give up."
+Crueltear|"Don't mess with me!"
+Crueltear|"Aren't you Faintear?!|If you are, answer me|with your communication link's ID code!"
+Imitate|"...What's that supposed to be?! You're so annoying!"
+Crueltear|"If you really want this fight...|I don't have the time.|I won't go easy on you anymore."
+Crueltear|"C'rnBurn, take aim!"
+Imitate|"Oooh, scary face! Hey, did I make you maaad?"
+Imitate|"Ha ha ha ha!|Bring it on!!"

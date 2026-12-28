@@ -1,0 +1,3 @@
+# Exelica, during Stage 1 (shown in the game's own talk window)
+Exelica|"Reactor, sighting device link, check.|Unit synchro, field deployed!|Escort gunship Ar'stear,|anchor assault ship D'rfend"
+Exelica|"...Flagship Exelica, launching!"

@@ -1,0 +1,8 @@
+# Crueltear, before Stage 3
+Crueltear|"I suppose they've marked us as lost in action back home."
+Crueltear|"If the Ver'mith|put that much into their transfer gate,|it was probably to spread part of their swarm."
+Crueltear|"And Earth is one of the targets."
+Crueltear|"I can think about it all I like. I have no way to report it now."
+Crueltear|(Speaking of lost... why would Faintear...?)
+Crueltear|(Exelica, what do you think?)
+Crueltear|"No. Right now, I have to wipe out the enemy in front of me!"

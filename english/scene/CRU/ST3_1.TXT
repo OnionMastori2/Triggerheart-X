@@ -1,0 +1,3 @@
+# Crueltear, during Stage 3 (shown in the game's own talk window)
+Crueltear|"No reason to hold back.|I'm surrounded by enemies."
+Crueltear|"With this many, I can't miss no matter where I shoot!"

@@ -1,0 +1,4 @@
+# Exelica, during Stage 3 (shown in the game's own talk window)
+Exelica|"How's that?! Give it up!"
+Imitate|"Hmph. Next to my speed,|you might as well be standing still!"
+Imitate|"Nyah nyah! Bleeeh!!!"

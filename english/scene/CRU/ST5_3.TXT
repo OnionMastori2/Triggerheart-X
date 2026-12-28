@@ -1,0 +1,13 @@
+# Crueltear, during Stage 5 (shown in the game's own talk window)
+Imitate|"Ah ha ha. Guess I could've just waited here.|...Well, I was bored anyway. You're very welcome."
+Imitate|"Looks like nobody|can finish you off but me."
+Crueltear|"Stand down.|Even with my precision aiming,|I'm not confident I can spare you this time."
+Imitate|"...Confident? Hah!"
+Imitate|"Mind your own business."
+Imitate|"Well, whatever.|Once I crush you,|I'll take my time with your anchor unit."
+Crueltear|"What do you mean?!"
+Imitate|"Ugh, you talk too much.|I'll take all your combat data.|It's just 'material' for me to perfect myself."
+Imitate|"And then I'll surpass the original.|Get ready."
+Imitate|"Of course, by the time I win,|you'll be nothing but ashes."
+Crueltear|"The original?! Then you're...!|You're a copy|of the Triggerheart Faintear!"
+Crueltear|"Fine.|I swear on my honor as a Triggerheart,|I won't lose!"

@@ -1,0 +1,97 @@
+address	name	library	notes
+8C010000	startup	startup	matched to CCS 8C010000
+8C010068	startup_main	startup	matched to CCS 8C010068
+8C01009C	startup_init_sections	startup	matched to CCS 8C01009C
+8C05EDF8	main	game	matched to CCS 8C08A67C
+8C05B404	memset	C runtime	matched to CCS 8C0857A8
+8C0329D2	syMalloc	Shinobi	matched to CCS 8C0483DE
+8C0329DC	syFree?	Shinobi	matched to CCS 8C0483E8
+8C05F5E4	run_global_constructors	game framework	matched to CCS 8C08AB84
+8C05B518	__divls	C runtime	matched to CCS 8C0858C8
+8C05B5CC	__divlu	C runtime	matched to CCS 8C08597C
+8C05B6C4	__modls	C runtime	matched to CCS 8C085A74
+8C05B78C	__modlu	C runtime	matched to CCS 8C085B3C
+8C024320	kmSetBorderColor	KAMUI2	matched to CCS 8C02DA80
+8C0225AA	km_read_pvr_reg	KAMUI2	matched to CCS 8C02B52A
+8C0225A0	km_write_pvr_reg	KAMUI2	matched to CCS 8C02B520
+8C02C7E0	sy_wait_vblank	Shinobi	matched to CCS 8C036340
+8C03B5D4	sy_set_border_and_sync	Shinobi	matched to CCS 8C04514C
+8C03441C	sy_hw_init_regs	Shinobi	matched to CCS 8C0476CC
+8C0344AC	sy_hw_init?	Shinobi	matched to CCS 8C047538
+8C0323B0	sy_exception_init	Shinobi	matched to CCS 8C047DBC
+8C034348	sy_subsystem_init?	Shinobi	matched to CCS 8C0475F8
+8C031578	sy_cache_invalidate	Shinobi	matched to CCS 8C046C30
+8C030D34	sy_cache_config	Shinobi	matched to CCS 8C0463EC
+8C032DB0	sy_mmu_map	Shinobi	matched to CCS 8C048C10
+8C032EC0	sy_sq_mmu_setup	Shinobi	matched to CCS 8C049658
+8C03DF0C	sy_modem_detect	Shinobi	matched to CCS 8C041E58
+8C033D78	sy_g2_copy	Shinobi	matched to CCS 8C045CBC
+8C033F2C	sy_g2dma_init	Shinobi	matched to CCS 8C045E70
+8C031700	sy_irq_register?	Shinobi	matched to CCS 8C046EA0
+8C03B50C	sy_cable_detect	Shinobi	matched to CCS 8C045084
+8C03B328	sy_av_region_init	Shinobi	matched to CCS 8C044EA0
+8C03347C	sy_rtc_read	Shinobi	matched to CCS 8C044A5C
+8C0333F0	sy_rtc_get?	Shinobi	matched to CCS 8C0449D0
+8C03302C	sy_rtc_init?	Shinobi	matched to CCS 8C04460C
+8C02F994	gdfs_init	Shinobi	matched to CCS 8C03A318
+8C02DDDA	gdFsInit	Shinobi	matched to CCS 8C03875E
+8C02FA68	gdFsOpen	Shinobi	matched to CCS 8C03A3EC
+8C02F170	gdFsClose	Shinobi	matched to CCS 8C039AF4
+8C02FA10	gdfs_change_dir	Shinobi	matched to CCS 8C03A394
+8C02F158	gdFsChangeDir	Shinobi	matched to CCS 8C039ADC
+8C02FA52	gdfs_find	Shinobi	matched to CCS 8C03A3D6
+8C02F1A8	gdFsGetFileSize	Shinobi	matched to CCS 8C039B2C
+8C02F1C2	gdFsGetFileSctSize	Shinobi	matched to CCS 8C039B46
+8C02F1F6	gdFsSeek	Shinobi	matched to CCS 8C039B7A
+8C02F242	gdFsTell	Shinobi	matched to CCS 8C039BC6
+8C02F29A	gdFsRead	Shinobi	matched to CCS 8C039C1E
+8C02F400	gdFsReqRd32	Shinobi	matched to CCS 8C039D84
+8C02F720	gdFsGetStat	Shinobi	matched to CCS 8C03A0A4
+8C02F738	gdfs_get_num_tr	Shinobi	matched to CCS 8C03A0BC
+8C02F74E	gdfs_stop_tr	Shinobi	matched to CCS 8C03A0D2
+8C02F14C	gdFsCreateDirhn?	Shinobi	matched to CCS 8C039AD0
+8C03B660	cri_gd_device_if	CRI CVFS	matched to CCS 8C037620
+8C03B628	cri_cvfs_setup	CRI CVFS	matched to CCS 8C047500
+8C03BF8A	cvFsOpen	CRI CVFS	matched to CCS 8C0410EE
+8C028E60	km_wait_vblank	KAMUI2	matched to CCS 8C032960
+8C028F00	km_hw_init	KAMUI2	matched to CCS 8C032A00
+8C02244E	km_init_core	KAMUI2	matched to CCS 8C02B3CE
+8C01098A	km_init?	KAMUI2	matched to CCS 8C02595E
+8C05B844	crt_movstr	C runtime + game framework	matched to CCS 8C085BF4
+8C05B850	crt_movstr_odd	C runtime + game framework	matched to CCS 8C085C00
+8C0442F8	sdDrvInit	CRI/Manatee	matched to CCS 8C04AC88
+8C040AF0	sd_aram_read32	CRI/Manatee	matched to CCS 8C04F4CC
+8C03AD70	sy_thread_switch	Shinobi	matched to CCS 8C043EF0
+8C03B074	sy_thread_create?	Shinobi	matched to CCS 8C0441F4
+8C05B4B0	crt_setjmp	C runtime + game framework	matched to CCS 8C085860
+8C05B29C	crt_longjmp	C runtime + game framework	matched to CCS 8C085640
+8C03AF70	sy_thread_switch_irq	Shinobi	matched to CCS 8C0440F0
+8C018A64			found by scanning data for code addresses
+8C02DF06			found by scanning data for code addresses
+8C032588			found by scanning data for code addresses
+8C0325C0			found by scanning data for code addresses
+8C032784			found by scanning data for code addresses
+8C05FC74			found by scanning data for code addresses
+8C05FC78			found by scanning data for code addresses
+8C05FC84			found by scanning data for code addresses
+8C05FC88			found by scanning data for code addresses
+8C0BFA6C			found by scanning data for code addresses
+8C0E2A30			found by scanning data for code addresses
+8C0E2A68			found by scanning data for code addresses
+8C0E2AA0			found by scanning data for code addresses
+8C0E2C74			found by scanning data for code addresses
+8C0E2CDC			found by scanning data for code addresses
+8C0E2D44			found by scanning data for code addresses
+8C0E2DAC			found by scanning data for code addresses
+8C0E2E14			found by scanning data for code addresses
+8C0E5DA8			found by scanning data for code addresses
+8C121FA0			found by scanning data for code addresses
+8C121FF8			found by scanning data for code addresses
+8C12200C			found by scanning data for code addresses
+8C154C58			found by scanning data for code addresses
+8C154CB0			found by scanning data for code addresses
+8C154CC4			found by scanning data for code addresses
+8C15E624			found by scanning data for code addresses
+8C15E628			found by scanning data for code addresses
+8C19E7C0		game	last function in the program, after the final literal pool (used from 8C19D2E0-8C19D82C; Training mode)
+8C04D3F8	keep	CRI ADXT_StartFname, called from sdk/enhanced.c

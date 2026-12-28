@@ -1,0 +1,55 @@
+# Visual Studio
+.vs/
+*.user
+Debug/
+Release/
+x64/
+*.pdb
+*.ilk
+*.obj
+*.map
+
+# Copyrighted game data never goes in the repo (README §9.1).
+# Point tools at your own disc image instead.
+*.gdi
+*.bin
+*.BIN
+*.raw
+*.cdi
+*.chd
+disc/
+extracted/
+
+# Recompiler output is derived from the game's code: rebuild locally, don't commit.
+generated/
+
+# Test artifacts
+tapes/*.out
+captures/
+
+# Python
+__pycache__/
+*.pyc
+
+# The extracted game disc (copyrighted, ~375 MB): Media/data/disc/
+Media/data/disc/
+
+# renderer snapshots from the test host (game-derived images)
+art/snaps/
+
+# a tester's save for reproducing bugs on the test host (not ours to publish)
+tests/user_save/
+
+# The English patch's files
+Media/data/xbox/en/
+
+captures/
+__pycache__/
+
+# The PS2 version's files (copyrighted): made by tools/enhanced/extract_enhanced.py
+Media/data/xbox/enhanced/
+
+# disc images and archives
+*.iso
+*.tgz
+*.gz

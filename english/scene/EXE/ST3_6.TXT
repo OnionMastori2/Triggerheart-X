@@ -1,0 +1,6 @@
+# Exelica, during Stage 3 (shown in the game's own talk window)
+Imitate|"It's so nice to see you again.|...Just kidding."
+Exelica|"You again! Who are you?!|Answer me!"
+Imitate|"You're noisy.|Let's talk after you defeat me!"
+Exelica|"I don't have time to deal with you.|Get out of my way!"
+Imitate|"Is the princess in a hurry?|Come on, play with me for a bit!"

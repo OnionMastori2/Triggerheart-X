@@ -1,0 +1,10 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Crueltear|"So it's come to fighting on this planet."
+Crueltear|"Exelica and I will go and intercept them.|Carna, in case the worst happens, stand by in the rear.|I'm counting on you."
+Carna|"Yes! Once you've launched, I'll stand by."
+Carna|"...Please be careful.|There's still some doubt about the units' regeneration."
+Crueltear|"I know. Thank you."
+Crueltear|"Here I go!"
+Carna|"Launch accelerator, open!"
+Crueltear|"Field deployed!|Shape optimized, all ships linked!|Escort gunship C'rnBurn,|anchor assault ship C'rnBurn Vis"
+Crueltear|"...Flagship Crueltear, launching!!"

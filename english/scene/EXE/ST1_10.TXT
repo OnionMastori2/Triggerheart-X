@@ -1,0 +1,5 @@
+# Exelica, during Stage 1 (shown in the game's own talk window)
+Imitate|"Looks like it's my turn.|So, are you my opponent?"
+Exelica|"What?! You're... a Triggerheart?!|How?!"
+Imitate|"There's no need to explain.|Now, let's do this!!"
+Exelica|"Eh?!"

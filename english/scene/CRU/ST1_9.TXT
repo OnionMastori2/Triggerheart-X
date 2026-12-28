@@ -1,0 +1,3 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Crueltear|"The first core... destroyed."
+Crueltear|"This feeling...?! There's still something here!"

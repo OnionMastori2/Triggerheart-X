@@ -1,0 +1,9 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Ver'mith 00|"Why are those here? Two of them, no less?"
+Ver'mith 02|"Unexpected. In our present state, we cannot overlook this."
+Ver'mith 00|"Adding a response. What of that machine?"
+Ver'mith 01|"Feedback from the captured parts.|Some functions are unavailable."
+Ver'mith 00|"It only has to move. It was dug up to begin with."
+Ver'mith 02|"Agreed."
+Ver'mith 01|"Understood."
+Crueltear|"The cores come first. But I'll destroy|as many Ver'mith on the way as I can!"

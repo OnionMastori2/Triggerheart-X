@@ -1,0 +1,4 @@
+# Exelica, during Stage 1 (shown in the game's own talk window)
+Exelica|"That's one core destroyed..."
+Exelica|"Huh? Something's close by?!"
+Exelica|"It's not over. There's still something here!!"

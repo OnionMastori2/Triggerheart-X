@@ -1,0 +1,4 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Imitate|"Aww, you got me.|Oh well, can't be helped."
+Imitate|"Not bad at all.|You just made things more interesting!"
+Crueltear|"Is that sour grapes?! Wait!"

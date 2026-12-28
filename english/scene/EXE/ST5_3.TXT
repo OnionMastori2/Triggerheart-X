@@ -1,0 +1,12 @@
+# Exelica, during Stage 5 (shown in the game's own talk window)
+Imitate|"You made it here in one piece. Welcome, welcome!"
+Imitate|"You know, you're a tough one.|I don't like it..."
+Imitate|"Well, nobody else here can give you a real fight but me."
+Exelica|"...You're wrong. I'm going to win."
+Exelica|(That's right, I'll win. Otherwise, Crueltear will...)
+Imitate|"...Oh, shut up!|First I crush your body,|then I analyze your unit."
+Exelica|"Analyze it?"
+Imitate|"That's right. I'll take it, data and all.|You're nothing but 'material'|to make me even stronger."
+Imitate|"I could have finished you in one shot,|but it's a pain to pick up the pieces.|I can't use you in bits, you see."
+Exelica|"That won't happen."
+Exelica|"I swear on my honor as a Triggerheart,|I won't lose to you!!"

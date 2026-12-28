@@ -1,0 +1,8 @@
+# Exelica, during Stage 1 (shown in the game's own talk window)
+Crueltear|"Exelica, can you hear me?|Carnadyne will stand by in the rear."
+Crueltear|"For us, this is a rematch."
+Crueltear|"The Ver'mith's greatest machines,|the corrosion cores, must be scattered.|We'll smash every last one."
+Crueltear|"Even if one of us falls here,|the other must go on.|No matter what."
+Exelica|"...No matter what."
+Crueltear|"Exactly. No matter what.|...See you later."
+Exelica|"Yes!"

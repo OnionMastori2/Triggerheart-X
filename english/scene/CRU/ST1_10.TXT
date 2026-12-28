@@ -1,0 +1,8 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Imitate|"Looks like it's my turn.|So, are you my opponent?"
+Crueltear|"You're... Faintear?!|...No, that can't be...!"
+Imitate|"Hah, quit your mumbling! Come at me!"
+Imitate|"Are you some kind of target?|Because I'm about to hit the mark!"
+Crueltear|"Ngh...!"
+Imitate|"Hee hee. Feel like fighting now?"
+Crueltear|"You won't just let me pass, will you?!"

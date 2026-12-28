@@ -1,0 +1,4 @@
+# Exelica, during Stage 3 (shown in the game's own talk window)
+Exelica|"Ah, not again!!"
+Exelica|"...Wasn't she serious?|What is she...?"
+Exelica|"Triggerhearts fighting each other...|What is that red one thinking?"

@@ -1,0 +1,8 @@
+# Crueltear, during Stage 1 (shown in the game's own talk window)
+Exelica|"Crueltear..."
+Crueltear|"What's wrong? Nervous, Exelica?"
+Crueltear|"The Ver'mith cores must be scattered all over.|We'll smash them."
+Crueltear|"Even if one of us is shot down,|the other only has to finish the job.|No matter what."
+Crueltear|"Of course, that's only the worst case."
+Crueltear|"I know we can do this. You and I."
+Exelica|"...Right! I'll go on ahead!"

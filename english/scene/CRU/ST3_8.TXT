@@ -1,0 +1,4 @@
+# Crueltear, during Stage 3 (shown in the game's own talk window)
+Imitate|"Hah! I'm tired of this."
+Imitate|"You're no fun!!"
+Imitate|"Nyah nyah! Bleeeh!!!"

@@ -1,0 +1,3 @@
+# Exelica, during Stage 1 (shown in the game's own talk window)
+Exelica|"Jamming?! My sensors can't follow her!"
+Exelica|"Was that Triggerheart our enemy?|...No, I have to hurry on!"
