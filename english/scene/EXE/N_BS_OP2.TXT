@@ -1,0 +1,8 @@
+# Exelica, the last boss and ending after a continue
+Exelica|"...! There's noise in the|communication link... No, a voice?!|Ngh..."
+Ver'mith Enda|"...A mere copy after all.|It couldn't quite measure up|to a real Triggerheart."
+Exelica|"...A copy?!|So that red Triggerheart was...|You captured others besides us, and used them for that..."
+Exelica|"How dare you!"
+Ver'mith Enda|"...It's no great loss.|I'll make you my next research subject."
+Exelica|"I'll... never...|do what you want!"
+Exelica|"...Come on!!"

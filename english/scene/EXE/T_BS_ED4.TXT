@@ -1,0 +1,5 @@
+# Exelica, the last boss and ending without a continue
+Imitate|"Gaaah! L-Let me go!!"
+Exelica|"Crueltear!!"
+Crueltear|"Exelica!!"
+Both|"Yaaaaah!!"

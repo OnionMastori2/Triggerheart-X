@@ -1,0 +1,3 @@
+# Exelica, the last boss and ending after a continue
+Crueltear|"C'rnBurn, full thrust!"
+Exelica|"Crueltear!!"

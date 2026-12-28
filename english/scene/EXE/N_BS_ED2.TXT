@@ -1,0 +1,6 @@
+# Exelica, the last boss and ending after a continue
+Exelica|"Crueltear, hang in there!!"
+Crueltear|"We did it, Exelica.|...Go on ahead. And then, go home.|You always take forever."
+Crueltear|"Don't worry. I'll be right behind you."
+Exelica|"No way!!"
+Crueltear|"This might hurt a little...|but bear with it.|...C'rnBurn!"

@@ -1,0 +1,6 @@
+# Crueltear, the last boss and ending after a continue
+Crueltear|"Hey, Watt.|When we first came down to this planet,|you ran up to us then too, didn't you."
+Crueltear|"Are you worried about Exelica,|too?"
+Crueltear|"...She'll come back for sure.|After all, she's my little sister."
+Crueltear|"If I can't believe in her strength, who will?"
+Crueltear|"In that last battle I kept you waiting,|...but now it's my turn to wait for Exelica to come home."

@@ -1,0 +1,6 @@
+# Crueltear, the last boss and ending after a continue
+Exelica|"I'm sorry...|I...|couldn't block the corrosion... when it touched me..."
+Exelica|"Like that red machine...|before I become your enemy... run, Crueltear."
+Crueltear|"What are you saying?! Don't give up!|We're both getting out. Hang in there!!"
+Exelica|"...Goodbye, Crueltear.|D'rfend!"
+Exelica|"Capture!"

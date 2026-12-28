@@ -570,6 +570,7 @@ int main(int argc, char **argv)
     if (getenv("TH_TEX_BUDGET")) render_set_tex_budget(strtoul(getenv("TH_TEX_BUDGET"), 0, 0) << 10);
     snd_mixer_attach();
     if (getenv("TH_WAV") && (s_wav = fopen(getenv("TH_WAV"), "wb")) != 0) wav_header(s_wav, 0);
+    if (getenv("TH_SPEED") && atoi(getenv("TH_SPEED")) > 0) s_speed = (unsigned)atoi(getenv("TH_SPEED"));
     { pthread_t th; pthread_create(&th, 0, vblank_thread, 0); }
 #if defined(SH4_CALLSTACK)
     if (getenv("TH_WATCH_RET")) { void sh4_set_ret_hook(void (*)(Sh4Ctx *)); g_trace_ret = (uint32_t)strtoul(getenv("TH_WATCH_RET"), 0, 16); sh4_set_ret_hook(on_ret); }
@@ -582,7 +583,6 @@ int main(int argc, char **argv)
 #endif
     sh4_set_render_hook(on_render);
     soft_init();
-    if (getenv("TH_SPEED") && atoi(getenv("TH_SPEED")) > 0) s_speed = (unsigned)atoi(getenv("TH_SPEED"));
     sh4_set_clock(host_clock_us);
     { extern int g_trace_threads; g_trace_threads = getenv("TH_TRACE_THREADS") != 0; }
     signal(SIGALRM, on_alarm);

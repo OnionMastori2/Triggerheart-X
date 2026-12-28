@@ -5,7 +5,8 @@
  * its place, so window, letters, buttons and pausing are the game's own. What differs goes
  * through names in that script which the game doesn't have:
  *   voices  "@nnn"  the voices of page nnn, played by sdk/clips.c over the game's sound
- *   faces   "@B"    none (the Ver'mith), "@Nnn" one of the PS2's portraits (FACE_NEW)
+ *   faces   "@B"    none (the Ver'mith), "@Nnn", "@Cnn" one of the PS2's portraits that the
+ *           Dreamcast version lacks (FACE_NEW; FACE_CRU 15)
  * The other portraits are the same in both versions, under the same numbers.
  *
  * Off when the PS2 files aren't there; in English a talk also needs its translation
@@ -28,18 +29,26 @@ int gain_q12(int vol);                  /* sdk/mwsnd.c: a volume in tenths of a 
 void SH4_CALL f_8C18C53C(Sh4Ctx *c);    /* stop a voice or music(player) */
 int scene_available(const char *who, const char *name);
 
-/* The game's script -> the PS2's scenes; page: 0 all, else only that one of the last scene. */
-typedef struct { unsigned char id, who, page; const char *scenes; } Map;
+/* The game's script -> the PS2's scenes, each with the pages to show (":1-4") if not all.
+ * who: 0 Exelica, 1 Crueltear, 2 both. */
+typedef struct { unsigned char id, who; const char *scenes; } Map;
 static const Map s_map[] = {
-    { 0, 0, 0, "ST1_1 ST1_2 ST1_3" }, { 1, 0, 0, "ST1_9 ST1_10" }, { 2, 0, 0, "ST1_13 ST1_14" },
-    { 3, 0, 0, "ST2_1" }, { 4, 0, 0, "ST2_6" }, { 7, 0, 0, "ST3_1" }, { 8, 0, 0, "ST3_1" }, { 9, 0, 0, "ST3_6" },
-    { 10, 0, 0, "ST3_8 ST3_9" }, { 11, 0, 0, "ST4_1" }, { 12, 0, 0, "ST4_6" }, { 13, 0, 0, "ST5_1" },
-    { 14, 0, 0, "ST5_3" }, { 16, 0, 1, "ST5_5" }, { 60, 0, 2, "ST5_5" }, { 15, 0, 0, "ST5_6" },
-    { 30, 1, 0, "ST1_1 ST1_2 ST1_3" }, { 31, 1, 0, "ST1_9 ST1_10" }, { 32, 1, 0, "ST1_9 ST1_10" },
-    { 33, 1, 0, "ST1_13 ST1_14" }, { 34, 1, 0, "ST2_6" }, { 38, 1, 0, "ST3_1" }, { 39, 1, 0, "ST3_1" }, { 40, 1, 0, "ST3_6" },
-    { 41, 1, 0, "ST3_8 ST3_9" }, { 42, 1, 0, "ST3_8 ST3_9" }, { 43, 1, 0, "ST4_1" }, { 0xFF, 1, 0, "ST4_6" },
-    { 44, 1, 0, "ST5_1" }, { 45, 1, 0, "ST5_3" }, { 46, 1, 0, "ST5_3" }, { 64, 1, 1, "ST5_5" }, { 65, 1, 2, "ST5_5" },
-    { 47, 1, 0, "ST5_6" }, { 68, 2, 0, "ST5_4" },
+    { 0, 0, "ST1_1 ST1_2 ST1_3" }, { 1, 0, "ST1_9 ST1_10" }, { 2, 0, "ST1_13 ST1_14" },
+    { 3, 0, "ST2_1" }, { 4, 0, "ST2_6" }, { 7, 0, "ST3_1" }, { 8, 0, "ST3_1" }, { 9, 0, "ST3_6" },
+    { 10, 0, "ST3_8 ST3_9" }, { 11, 0, "ST4_1" }, { 12, 0, "ST4_6" }, { 13, 0, "ST5_1" },
+    { 14, 0, "ST5_3" }, { 16, 0, "ST5_5:1" }, { 60, 0, "ST5_5:2" }, { 15, 0, "ST5_6" },
+    { 30, 1, "ST1_1 ST1_2 ST1_3" }, { 31, 1, "ST1_9 ST1_10" }, { 32, 1, "ST1_9 ST1_10" },
+    { 33, 1, "ST1_13 ST1_14" }, { 34, 1, "ST2_6" }, { 38, 1, "ST3_1" }, { 39, 1, "ST3_1" }, { 40, 1, "ST3_6" },
+    { 41, 1, "ST3_8 ST3_9" }, { 42, 1, "ST3_8 ST3_9" }, { 43, 1, "ST4_1" }, { 0xFF, 1, "ST4_6" },
+    { 44, 1, "ST5_1" }, { 45, 1, "ST5_3" }, { 46, 1, "ST5_3" }, { 64, 1, "ST5_5:1" }, { 65, 1, "ST5_5:2" },
+    { 47, 1, "ST5_6" }, { 68, 2, "ST5_4" },
+    /* The last boss. After a continue one sister is lost (N), without one both live (T): the game's own rule. */
+    { 17, 0, "N_BS_OP1:1-4" }, { 61, 0, "N_BS_OP1:5" }, { 18, 0, "N_BS_OP2" }, { 19, 0, "N_BS_ED1" },
+    { 20, 0, "N_BS_ED2:1-4" }, { 62, 0, "N_BS_ED2:5" }, { 63, 0, "N_BS_ED3" },
+    { 22, 0, "T_BS_OP1" }, { 66, 0, "HIMEI" }, { 23, 0, "T_BS_OP2" }, { 24, 0, "T_BS_ED1" }, { 25, 0, "T_BS_ED2" },
+    { 26, 0, "T_BS_ED3" }, { 27, 0, "T_BS_ED4:1-3" }, { 67, 0, "T_BS_ED4:4" },
+    { 48, 1, "N_BS_OP1" }, { 49, 1, "N_BS_OP2" }, { 51, 1, "N_BS_ED1" }, { 50, 1, "N_BS_ED2" }, { 55, 1, "N_BS_ED3" },
+    { 57, 1, "HIMEI T_BS_OP1:1" }, { 56, 1, "T_BS_OP1:2" }, { 53, 1, "T_BS_ED1" },
 };
 #define AFTER_ST2  0x100                /* the talks after the second and fourth boss, which the game never calls */
 #define AFTER_ST4  0x101
@@ -198,13 +207,13 @@ static void face_tag(const char *tag, int num)
     static const char *const kind[][2] = { { "FACE_EXE", "EF" }, { "FACE_CRU", "CF" }, { "FACE_IMI", "FF" }, { "FACE_NEW", "@N" }, { "FACE_END_EXE", "EFE" }, { "FACE_END_CRU", "CFE" } };
     int i;
     for (i = 0; i < 6; i++) if (!strcmp(tag, kind[i][0])) {
-        strcpy(s_face, kind[i][1]);
+        strcpy(s_face, i == 1 && num > 14 ? "@C" : kind[i][1]);
         i = (int)strlen(s_face);
         s_face[i] = (char)('0' + num / 10); s_face[i + 1] = (char)('0' + num % 10); s_face[i + 2] = 0;
         return;
     }
 }
-static void scene_script(int file, const uint8_t *p, const char *en, int only)
+static void scene_script(int file, const uint8_t *p, const char *en, int from, int to)       /* pages from-to */
 {
     int page = 1, named = 0, has_face = 0, begun = 0;
     const char *field = 0;
@@ -224,7 +233,7 @@ static void scene_script(int file, const uint8_t *p, const char *en, int only)
             while (*p && *p != '>') p++;
             if (*p) p++;
             if (!strcmp(tag, "END")) break;
-            if (only && page != only) continue;
+            if (page < from || page > to) continue;
             if (!strncmp(tag, "FACE_", 5)) { face_tag(tag, n); has_face = 1; }
             else if (!strncmp(tag, "VOICE", 5)) s_voice = n;
             continue;
@@ -237,7 +246,7 @@ static void scene_script(int file, const uint8_t *p, const char *en, int only)
             if (*en) en++;
         }
         begun = 1;
-        if (!only || page == only) {
+        if (page >= from && page <= to) {
             int name = !named && p[0] == 0x81 && p[1] == 0x79;
             const char *e = field;
             if (field) while (*e && *e != '|' && *e != '\r' && *e != '\n') e++;
@@ -283,7 +292,8 @@ static int build(int id)
     int who, ok = 1;
     const Map *m = 0;
     const char *w, *p;
-    char name[3][8];
+    char name[FILES][12];
+    int from[FILES], to[FILES];
     int names = 0, k;
     if (!SH4_IS_RAM(play) || !SH4_IS_RAM(talk) || RD32(play + 0xAC) != 2) return 0;
     who = RD32(play + 44) != 0; w = who ? "CRU" : "EXE";
@@ -292,8 +302,10 @@ static int build(int id)
     for (i = 0; i < sizeof s_map / sizeof *s_map; i++) if (s_map[i].id == id && (s_map[i].who == who || s_map[i].who == 2)) m = &s_map[i];
     if (!m) return 0;
     for (p = m->scenes; *p && names < FILES; names++) {
-        for (k = 0; *p && *p != ' '; ) name[names][k++] = *p++;
+        for (k = 0; *p && *p != ' ' && *p != ':'; ) name[names][k++] = *p++;
         name[names][k] = 0;
+        from[names] = 1; to[names] = 99;
+        if (*p == ':') { from[names] = to[names] = p[1] - '0'; p += 2; if (*p == '-') { to[names] = p[1] - '0'; p += 2; } }
         while (*p == ' ') p++;
         if (!scene_available(w, name[names])) return 0;
     }
@@ -311,7 +323,7 @@ static int build(int id)
         s_files = k + 1;
         script = item(&s_file[k], 'T', 0, 0);
         if (g_alt) en = text_of(w, name[k]);
-        if (script && (en || !g_alt)) scene_script(k, script, (const char *)en, m->page); else ok = 0;
+        if (script && (en || !g_alt)) scene_script(k, script, (const char *)en, from[k], to[k]); else ok = 0;
         free(script); free(en);
     }
     outs("~WC;\r\n~END;\r\n");
@@ -375,13 +387,15 @@ static uint32_t pixels_of(uint32_t tex)                 /* the texel data of a 1
     }
     return 0;
 }
-static void portrait(uint16_t *o, int num)              /* 128 x 256, RGB565 */
+static void portrait(uint16_t *o, char kind, int num)   /* 128 x 256, RGB565 */
 {
     Entry *e = (Entry *)malloc(80 * sizeof *e);
     Tim *t = (Tim *)calloc(1, sizeof *t);
-    char name[] = "OTHER\\CUT_NF00.TM2";
+    char name[32];
     int fd = plat_file_open_override("ENHANCED\\SCENE\\FACES.BIN"), n, i, x, y;
-    name[12] = (char)('0' + num / 20); name[13] = (char)('0' + num / 2 % 10);
+    strcpy(name, kind == 'C' ? "CRU\\CUT_CF00.TM2" : "OTHER\\CUT_NF00.TM2");
+    n = (int)strlen(name) - 6;
+    name[n] = (char)('0' + num / 20); name[n + 1] = (char)('0' + num / 2 % 10);
     memset(o, 0, 2 * PIXELS);
     if (e && t && fd >= 0) {
         n = ggx_table(fd, e, 80);
@@ -425,7 +439,7 @@ void h_talk_face(Sh4Ctx *c, Sh4Fn original)             /* 8C180C74(name): load 
     keep = (uint8_t *)malloc(4 * PIXELS);
     if (!keep || !at[0] || !at[1]) { free(keep); return; }          /* the portrait before stays */
     pic = (uint16_t *)(keep + 2 * PIXELS);
-    if (n[1] == 'N') portrait(pic, (n[2] - '0') * 10 + n[3] - '0'); else memset(pic, 0, 2 * PIXELS);
+    if (n[1] != 'B') portrait(pic, n[1], (n[2] - '0') * 10 + n[3] - '0'); else memset(pic, 0, 2 * PIXELS);
     for (k = 0; k < 2; k++) {
         uint16_t *d = (uint16_t *)SH4_RAMP(at[k]);
         memcpy(keep + (uint32_t)k * PIXELS, d, PIXELS);

@@ -1,0 +1,4 @@
+# Exelica, the last boss and ending without a continue
+Crueltear|"! What is this?!"
+Exelica|"!!"
+Imitate|"I'll destroy you both together!!"

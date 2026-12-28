@@ -1,0 +1,8 @@
+# Exelica, the last boss and ending after a continue
+Exelica|"Hm?"
+Exelica|"Don't worry.|She'll... be home soon. No matter what."
+Exelica|"After all, my sister is stronger than anyone."
+Exelica|"I'll always be waiting for you, Crueltear."
+Exelica|"So... please come back. To this place."
+Exelica|"To the second homeland we protected."
+Exelica|"Yes. To this planet, to this very place."

@@ -1,0 +1,8 @@
+# Exelica, the last boss and ending without a continue
+Imitate|"What the...?!"
+Crueltear|"You're not getting away!!"
+Imitate|"Why won't you just die?! This is nothing...!!!"
+Exelica|"Crueltear!"
+Crueltear|"Exelica! Lend me your strength!!"
+Exelica|"Yes!"
+Exelica|"D'rfend! Capture!"

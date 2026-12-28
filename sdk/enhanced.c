@@ -235,3 +235,22 @@ void h_game_start(Sh4Ctx *c, Sh4Fn original)
     }
     original(c);
 }
+
+/* The four endings (8C18EED4, 8C18F198, 8C18F5B0, 8C18F874: once a frame while one runs):
+ * the PS2's scene is played instead, then the ending says it is over and the credits follow.
+ * Its data: +0 running, +4 left with the buttons for the title, +8 step, +0xD8 frames in it. */
+#define ENDING 0x8C29C664u
+void SH4_CALL f_8C18C880(Sh4Ctx *c);    /* stop all sound */
+void h_ending(Sh4Ctx *c, Sh4Fn original)
+{
+    uint32_t e = RD32(ENDING), play = RD32(PLAY_DATA);
+    if (SH4_IS_RAM(e) && SH4_IS_RAM(play) && !RD32(e + 8) && !RD32(e + 0xD8)) {
+        const char *who = RD32(play + 44) ? "CRU" : "EXE", *name = RD32(play + 0xF4) ? "T_END" : "N_END";
+        if (scene_available(who, name)) {
+            call(c, f_8C18C880, 0, 0, 0);
+            talk_reset();
+            if (scene_play(who, name)) { WR32(e, 0); return; }
+        }
+    }
+    original(c);
+}

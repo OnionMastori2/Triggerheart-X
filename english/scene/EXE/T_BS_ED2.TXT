@@ -1,0 +1,4 @@
+# Exelica, the last boss and ending without a continue
+Exelica|"...The gate's moving?! A transfer?"
+Imitate|"I wasn't going to use the gate|until it stabilized...|But it's better than losing here!"
+Imitate|"You two can go flying off to who knows where!!!"

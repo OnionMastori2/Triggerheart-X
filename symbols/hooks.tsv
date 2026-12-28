@@ -41,3 +41,7 @@ address	hook	notes
 8C180C74	h_talk_face	talk: load a portrait by name (sdk/talk.c)
 8C194FE0	h_play_frame	each frame of a game: voices of the PS2's talks (sdk/talk.c)
 8C0C6410	h_set_state	set the play state: talks after stages 2 and 4 (sdk/talk.c)
+8C18EED4	h_ending	ending, Exelica, after a continue: the PS2's scene (sdk/enhanced.c)
+8C18F198	h_ending	ending, Exelica, both sisters (sdk/enhanced.c)
+8C18F5B0	h_ending	ending, Crueltear, after a continue (sdk/enhanced.c)
+8C18F874	h_ending	ending, Crueltear, both sisters (sdk/enhanced.c)

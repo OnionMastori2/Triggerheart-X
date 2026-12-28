@@ -1,0 +1,6 @@
+# Exelica, the last boss and ending after a continue
+Crueltear|"Aaaaahh!!"
+Exelica|"Crueltear!!"
+Imitate|"Ah ha ha ha! That's payback for earlier!!"
+Imitate|"Did you see that?! That's what you get for being cocky!!|...You're the only one left!!"
+Imitate|"N-No, it's not me!|Stop it! Nooooo!!"
