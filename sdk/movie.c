@@ -15,6 +15,17 @@
 #include "platform.h"
 #include "movie.h"
 #include "native.h"
+/* The game's cached textures make room when memory is short; what still fails is checked. */
+static void *roomy(size_t n)
+{
+    void *p = malloc(n);
+    if (!p) { render_trim((unsigned long)n + (1ul << 20)); p = malloc(n); }
+    return p;
+}
+void faintear_rest(void);                /* sdk/faintear.c: free the voices of the added characters */
+#define PLM_MALLOC(n) roomy(n)
+#define PLM_REALLOC(p, n) realloc(p, n)
+#define PLM_FREE(p) free(p)
 #define PLM_NO_STDIO
 #define PL_MPEG_IMPLEMENTATION
 #include "pl_mpeg.h"
@@ -210,24 +221,26 @@ static int skip_pressed(int *held)
 /* Play a movie to its end, or until Start or A. 0 if it can't be played. */
 int movie_play(const char *name)
 {
-    Movie *m = (Movie *)calloc(1, sizeof *m);
+    Movie *m;
     int shown = 0, dropped = 0, held = 1, w = 0, h = 0, slots = 0, ok = 0;
     int head = 0, count = 0, done = 0, still = 0;           /* queue of decoded pictures */
     double due[SLOTS], base = 0;                            /* base: added when the sound isn't running */
     unsigned last_rd = 0;
-    if (!m) return 0;
+    faintear_rest();
+    render_trim(4ul << 20);                                 /* all in all it takes that much */
+    if (!(m = (Movie *)calloc(1, sizeof *m))) return 0;
     m->fd = plat_file_open_override(name);
     if (m->fd < 0) { free(m); return 0; }
     m->size = plat_file_size(m->fd);
-    m->in = (uint8_t *)malloc(READ_SIZE);
-    m->fifo = (uint8_t *)malloc(FIFO_SIZE);
+    m->in = (uint8_t *)roomy(READ_SIZE);
+    m->fifo = (uint8_t *)roomy(FIFO_SIZE);
     m->vbuf = plm_buffer_create_with_capacity(VIDEO_AHEAD + READ_SIZE);
     s_wr = s_rd = s_frac = 0; s_rate = 0;
     {
-        short *r = (short *)malloc(RING_FRAMES * 4);
+        short *r = (short *)roomy(RING_FRAMES * 4);
         plat_audio_lock(); s_ring = r; plat_audio_unlock();
     }
-    if (m->in && m->fifo && m->vbuf && s_ring) {
+    if (m->in && m->fifo && m->vbuf && m->vbuf->bytes && s_ring) {
         while (plm_buffer_get_remaining(m->vbuf) < VIDEO_AHEAD && demux(m)) {}
         m->video = plm_video_create_with_buffer(m->vbuf, 0);
         if (m->video && plm_video_has_header(m->video)) {

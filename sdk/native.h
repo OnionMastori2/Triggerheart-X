@@ -29,6 +29,7 @@ extern unsigned g_pad_held;
 /* scene.c: play a story scene ("EXE", "ST1_OP"). 0 = it can't be played, 1 = played, 2 = skipped */
 int scene_play(const char *who, const char *name);
 int scene_available(const char *who, const char *name);
+int guest_face(Tim *t, char who, int num);          /* a portrait of Onion Mastori ('O') or Niigi ('N'), 64 x 128 */
 
 /* clips.c: voices and effects over the music of sdk/movie.h */
 enum { CLIP_VOICE, CLIP_SE, CLIP_PLAYER, CLIPS };    /* CLIP_PLAYER: Faintear in the game; decoded a little every frame */

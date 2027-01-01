@@ -1,0 +1,234 @@
+# Niigi Gorgeous Blue's story: the same day as Onion Mastori's, from her side. (How to read it: onion.txt.)
+[ST1_OP]
+@music EXE_OP
+@picture niigi_city
+Niigi: (New world. Blue sky, clean air, no flying castle. So far, so good.)
+Niigi soft: (He was here. I'm sure of it. This time I'll catch up to him.)
+@flash
+@music EXE_N1
+@picture city_red
+Niigi: ...And there's a gate opening in the sky. Of course there is.
+Niigi: The Ver'mith. World eaters. I've walked through what they leave behind.
+Niigi soft: Ash. Not even a bench left to sit on.
+Niigi: If I go now, I can still follow his trail. If I stay, I lose it. Again.
+Niigi soft: ...There are kids in that town.
+Niigi bold: Aaargh! Fine! Sorry, Senpai. Wait for me a little longer!
+@music EXE_N2
+@picture niigi_fly
+Niigi cheer: Quick and flashy, that's the plan. OK! Let's go!
+
+[ST1_1]
+Niigi cheer: Come on, form a line! I've got enough halos for everybody!
+Ver'mith: Unregistered lifeform. It did not arrive through our gate.
+Ver'mith: It crosses worlds without a gate? Impossible.
+Niigi: You aren't the only ones who get around!
+
+[ST1_4]
+Niigi: All that metal, and not one bit of style.
+
+[ST1_9]
+Niigi: One down. And who might you be, red?
+The Copy: The one who shoots you down. What kind of weapon carries a cat?
+Niigi bold: I'm no weapon. I'm a girl in love. That's a lot more dangerous.
+
+[ST1_13]
+The Copy annoyed: You're crazy. I'll finish this later.
+Niigi soft: (Strong. But those eyes... Nobody ever asked that girl what she wants.)
+
+[ST2_OP]
+@music EXE_N2
+@picture city_red
+Niigi: They're spreading faster than last time. The core must have dug itself in already.
+Niigi: One of me, and a whole city. The odds are terrible.
+Niigi bold: So what? They always are!
+
+[ST2_1]
+Niigi: (Somebody's fighting over there. With... bubbles?)
+Niigi bold: Hey! Fluffy! Behind you!
+Onion shock: Waah! Th-thanks! I'm Onion Mastori! Do you know what these things are?
+Niigi: The Ver'mith. They eat worlds. Do you know what you're doing?
+Onion happy: Nope! I found this suit this morning!
+Niigi: ...You found it. This morning.
+
+[ST2_6]
+Niigi: Listen, kid. Nobody would blame you for going home.
+Onion wonder: Would you go home?
+Niigi soft: ...
+Niigi soft: Darn it. That's exactly what he would have said.
+Niigi cheer: OK! From now on, we're partners. Stay close, and stay alive!
+
+[ST3_OP]
+@music EXE_VA
+@picture vermith
+Ver'mith: The woman is identified. She has been seen near three consumed worlds.
+Ver'mith: She crosses without a gate. We require that ability.
+Ver'mith: With it, no world would be out of reach. Capture her. Send the red unit.
+@music EXE_OP
+@picture duo_day
+Onion wonder: So you're chasing your senpai through all those worlds? What's he like?
+Niigi soft: He wears a white hat. He hardly talks. He never looks back.
+Onion wonder: Then how does he know you're following him?
+Niigi soft: ...
+Niigi: You ask hard questions for someone so fluffy.
+Niigi soft: (He knows. He has to know.)
+
+[ST3_1]
+Exelica shock: Unknown units! State who you are, or I'll fire!
+Niigi cheer: Niigi Gorgeous Blue! Just passing through, saving the world on the way!
+Onion happy: And I'm Onion! We're friends!
+Exelica: You came from another world too? And you're fighting for this one?
+Niigi: Good people live here. I don't need a better reason than that.
+Exelica happy: ...Neither do we. I'm Exelica. Please, come with me!
+
+[ST3_2]
+Niigi bold: One, two, three, and you're scrap!
+
+[ST3_5]
+The Copy: Still here, cat lady?
+Niigi bold: C-cat lady?! I am in the prime of my youth!
+Onion shock: Niigi, calm down!
+Niigi bold: I am perfectly calm! Come here so I can hit you calmly!
+
+[ST3_8]
+The Copy annoyed: You fight for people you don't even know. I don't get it.
+Niigi cheer: Stick around and I'll teach you!
+Niigi soft: ...Gone. But she asked. That's a start.
+
+[ST4_OP]
+@music EXE_OP
+@picture crueltear
+Crueltear: You know a lot about the Ver'mith's gates.
+Niigi soft: I've watched three of them open. I was too late every time.
+Crueltear: Could a gate like that take us home?
+Niigi: I won't lie to you. It could take you anywhere. That's what's wrong with it.
+Crueltear happy: ...I see. Thank you for being honest.
+@picture duo_dusk
+Niigi: Hey. A home isn't only where you started. You two look pretty settled to me.
+
+[ST4_1]
+Exelica sad: Miss Niigi, doesn't it hurt, always leaving?
+Niigi soft: Every single time. So I make sure there's something left to wave back at me.
+
+[ST4_2]
+Niigi bold: Everyone, go on ahead. This one's mine.
+Onion fight: I'm staying too! We're partners!
+Niigi cheer: Ha! Then hold on to your ears!
+
+[ST4_6]
+Niigi soft: (My arms are heavy. How many fights is it now? I lost count worlds ago.)
+Niigi: (It's all right. Trying hard is the one thing I've never lost at.)
+
+[ST5_OP]
+@music EXE_N2
+@picture niigi_storm
+Niigi: There's the core. And the gate behind it, wide open.
+Onion sad: You could use it, couldn't you? To go after him.
+Niigi soft: I could.
+Niigi: And then I'd have to tell him what I left behind to get there. No thanks!
+@picture duo_storm
+Niigi bold: I'll walk up to him with my head held high, or not at all! All units, charge!
+
+[ST5_1]
+Niigi bold: Out of the way! There's a girl in a hurry here!
+Ver'mith: Walker of worlds. We know you. You always arrive too late.
+Niigi: ...So you do talk. I liked you better when you just hummed.
+Ver'mith: You seek one man. We have consumed many worlds. We hold many records.
+Ver'mith: Join us, and you will know where he is.
+Niigi bold: Ha! If I found him that way, he'd never look at me again. Offer refused!
+
+[ST5_2]
+Niigi: Bigger isn't better! Didn't your mother teach you that?
+
+[ST5_3]
+The Copy: Why do you go this far? You weren't even built to fight.
+Niigi soft: Because someone out there makes me want to be better than I am.
+The Copy angry: That isn't an answer!
+Niigi bold: It's the only one I've got. Come on!
+
+[ST5_4]
+Exelica fight: We'll cover you! Go!
+
+[ST5_5]
+The Copy hurt: I'm not finished yet!
+Onion fight: Niigi, now!
+
+[ST5_6]
+The Copy hurt: I'm supposed to be strong... That's all I'm for...
+Niigi soft: Says who? That thing on your forehead?
+
+[N_BS_OP1]
+Onion shock: The core's taking control of her!
+The Copy hurt: Aaaaah!!
+
+[N_BS_OP2]
+Niigi: Using a girl's heart like a toy...
+Niigi bold: I've seen a lot of worlds, and that's the lowest thing in any of them.
+Ver'mith: You are tired, walker. You have never once saved a world from us.
+Niigi soft: You're right. I haven't.
+Ver'mith: Then why do you still fight? The result does not change.
+Niigi bold: It changes today. I don't quit because I lost. I quit when I'm dead!
+Ver'mith: Illogical. You will be consumed.
+Niigi bold: Choke on it!
+Niigi bold: Everyone who got swallowed up, lend me your strength. One punch. That's all I need!
+
+[N_BS_ED1]
+Ver'mith: Impossible... The result... has changed...
+Niigi: That was for the other three. Remember their names in the dark.
+
+[N_BS_ED2]
+The Copy soft: ...Hey. Cat lady. Is it nice, having someone to chase?
+Niigi soft: It's awful. I wouldn't trade it for anything.
+The Copy soft: ...Huh. Sounds nice.
+
+[N_BS_ED3]
+Onion shock: Niigi! It's all falling apart!
+Niigi bold: ...I know. I know! We're going!
+
+[N_END]
+@music EXE_ED1
+@picture duo_dusk
+Onion sad: The gate's gone. And his trail...
+Niigi soft: Gone with it. Back to square one.
+Onion sad: I'm sorry, Niigi.
+@picture niigi_dusk
+Niigi: Don't be. Look at that sunrise. There's a whole town getting up to see it.
+Niigi soft: (I'm an idiot, Senpai. A soft-hearted idiot. But I can still look you in the eye.)
+Crueltear happy: Will you rest here for a while?
+Niigi: One day. One bath, one good meal, and one long nap with the cat.
+Niigi cheer: And then? I start running again!
+
+[T_BS_ED1]
+Ver'mith: Impossible... The result... has changed...
+Niigi: That was for the other three. Remember their names in the dark.
+The Copy soft: The core's gone. My head is clear. I'm going to close that gate from the inside.
+Niigi: By yourself?
+The Copy: Somebody has to. I'm strong enough. And this time it's my own idea.
+Niigi cheer: ...OK! Then you've got a passenger.
+The Copy shock: What?! You don't know where it goes!
+Niigi cheer: I never do! That's the best part!
+Onion shock: Niigi!
+Niigi cheer: Look after this place, partner! It's a good one!
+
+[T_END]
+@music EXE_ED2
+@picture onitopia
+Onion: ...And she jumped. She was laughing the whole way in.
+Exelica sad: Do you think they made it?
+Onion happy: I know they did. She still owes me a high five.
+@flash
+@picture sky
+The Copy: So this is another world. It's just a park.
+Niigi soft: Shh.
+The Copy: What is it? Is it the enemy? There's a man in a white hat on that bench...
+Niigi soft: ...
+Niigi bold: How's my hair? Do I smell like smoke? Quick, hold the cat!
+The Copy shock: You fought a master core, and now you're shaking?
+Niigi bold: This is much scarier!
+Niigi soft: (...OK. Let's go.)
+@picture senpai
+Senpai: ...You're late.
+Niigi soft: You walk too fast!
+Senpai: ...Then sit down. I'm not going anywhere today.
+Niigi soft: ...OK.
+The Copy happy: (So that's what she was fighting for. Not bad.)
+The Copy annoyed: (...How long do I have to hold this cat?)

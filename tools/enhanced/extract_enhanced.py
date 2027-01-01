@@ -18,6 +18,7 @@ import sys
 import faintear
 import onion
 import scenes
+import story
 
 # PS2 file -> Dreamcast track (AFS index), loops. The XBLA release has the same
 # recordings and names each pair (exe_st1 / exe_st1n), which confirms the list.
@@ -129,6 +130,7 @@ def main():
             os.makedirs(to, exist_ok=True)
             for t in os.listdir(os.path.join(here, who)):
                 shutil.copyfile(os.path.join(here, who, t), os.path.join(to, t))
+    story.build(sys.argv[2])
     print("Done. Rebuild the project so the new files go on the disc image.")
 
 

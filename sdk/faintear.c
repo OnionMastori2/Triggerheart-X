@@ -23,6 +23,7 @@ static PackFile s_file[WHO][FILES];
 static int s_files[WHO] = { 0, -1, -1, -1 }, s_fd[WHO] = { -1, -1, -1, -1 };
 static int s_on;                        /* the player is one of them */
 static void load_voices(int who);
+static void free_voices(int keep);
 static void player_starts(void);
 static int s_trail_count;               /* her laser: places remembered */
 static int s_hand_out;                  /* files read now are this one's */
@@ -53,6 +54,8 @@ static const PackFile *find(int who, uint32_t number)
 int faintear_available(void) { return available(FAINTEAR); }
 int faintear_playing(void) { return s_on == FAINTEAR; }
 int guest_playing(void) { return s_on; }                /* any of them */
+static const char *const c_story[WHO] = { 0, "FAI", "ONI", "NII" };
+const char *story_of(void) { return c_story[s_on]; }    /* the folder of their scenes */
 
 static float RDF(uint32_t a) { union { uint32_t i; float f; } u; u.i = RD32(a); return u.f; }
 static void WRF(uint32_t a, float f) { union { uint32_t i; float f; } u; u.f = f; WR32(a, u.i); }
@@ -177,7 +180,7 @@ void h_select_load(Sh4Ctx *c, Sh4Fn original)
     memset(s_can, 0, sizeof s_can);
     s_can[0] = s_can[1] = 1;
     story = RD32(RD32(PLAY_DATA) + 0xAC) == 2;
-    if (!available(FAINTEAR) || (story && !scene_available("FAI", "ST1_OP"))) return;       /* Story Mode needs her scenes; the guests have none */
+    if (!available(FAINTEAR) || (story && !scene_available("FAI", "ST1_OP"))) return;       /* Story Mode needs her scenes */
     R(4) = 108 + 36;
     f_8C0329D2(c);
     if (!(t = R(0))) return;
@@ -190,7 +193,7 @@ void h_select_load(Sh4Ctx *c, Sh4Fn original)
     s_art[FAINTEAR].table = t;
     for (who = FAINTEAR; who < WHO; who++) {
         if (who != FAINTEAR) {
-            if (story || !available(who)) continue;
+            if (!available(who) || (story && !scene_available(c_story[who], "ST1_OP"))) continue;
             for (i = 0; i < 3; i++) {
                 const PackFile *f = find(who, 0x900u + (uint32_t)i);
                 if (!f || (long)f->size < c_set[i] + 32 || !(s_kept[who][i] = (uint8_t *)malloc((size_t)c_set[i]))
@@ -222,6 +225,7 @@ void h_select_free(Sh4Ctx *c, Sh4Fn original)
         R(4) = s_art[FAINTEAR].table; f_8C032AA0(c);
     }
     memset(s_art, 0, sizeof s_art);
+    free_voices(s_on);                                  /* the others were only looked at */
 }
 
 static int s_select_frame, s_say;
@@ -292,6 +296,13 @@ static void load_voices(int who)        /* all of them, some 250 KB: no disc acc
         s_voice[who][n].d = d; s_voice[who][n].size = f->size;
     }
 }
+
+static void free_voices(int keep)      /* all but one character's */
+{
+    int who, n;
+    for (who = FAINTEAR; who < WHO; who++) for (n = 0; n < VOICES && who != keep; n++) { free(s_voice[who][n].d); s_voice[who][n].d = 0; }
+}
+void faintear_rest(void) { clip_stop(CLIP_PLAYER); s_speaking = 0; free_voices(0); }    /* nobody plays: the opening movie needs the memory */
 
 static void clip(int who, int n)
 {

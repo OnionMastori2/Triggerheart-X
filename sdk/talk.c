@@ -58,11 +58,19 @@ static const Map s_map[] = {
     { 48, 3, "N_BS_OP1" }, { 49, 3, "N_BS_OP2" }, { 51, 3, "N_BS_ED1" }, { 50, 3, "N_BS_ED2" }, { 55, 3, "N_BS_ED3 N_BS_ED4" },
     { 57, 3, "N_BS_OP1" }, { 56, 3, "N_BS_OP2" }, { 53, 3, "T_BS_ED1" },
     { 0xE0, 3, "ST1_4" }, { 0xE1, 3, "ST3_2" }, { 0xE2, 3, "ST4_2" }, { 0xE3, 3, "ST5_2" },
+
+    /* 4: a guest (tools/enhanced/story.py), at the same moments */
+    { 30, 4, "ST1_1" }, { 31, 4, "ST1_9" }, { 32, 4, "ST1_9" }, { 33, 4, "ST1_13" }, { 34, 4, "ST2_6" }, { 38, 4, "ST2_1" }, { 39, 4, "ST3_1" },
+    { 40, 4, "ST3_5" }, { 41, 4, "ST3_8" }, { 42, 4, "ST3_8" }, { 43, 4, "ST4_1" }, { 0xFF, 4, "ST4_6" }, { 44, 4, "ST5_1" }, { 45, 4, "ST5_3" },
+    { 46, 4, "ST5_3" }, { 68, 4, "ST5_4" }, { 64, 4, "ST5_5:1" }, { 65, 4, "ST5_5:2" }, { 47, 4, "ST5_6" },
+    { 48, 4, "N_BS_OP1" }, { 49, 4, "N_BS_OP2" }, { 51, 4, "N_BS_ED1" }, { 50, 4, "N_BS_ED2" }, { 55, 4, "N_BS_ED3" },
+    { 57, 4, "N_BS_OP1" }, { 56, 4, "N_BS_OP2" }, { 53, 4, "T_BS_ED1" },
+    { 0xE0, 4, "ST1_4" }, { 0xE1, 4, "ST3_2" }, { 0xE2, 4, "ST4_2" }, { 0xE3, 4, "ST5_2" },
 };
 /* Talks of Faintear's that only the PS2 version starts, by the stage's clock (2A7CF0-2A8B20 there): 0xE0 + n */
 static const struct { unsigned char stage; unsigned short time; } s_timed[4] = { { 1, 0x1B8A }, { 3, 0x1D1A }, { 4, 0x3264 }, { 5, 0x18CE } };
-int faintear_playing(void);             /* sdk/faintear.c */
-int guest_playing(void);                /* the same: she or Onion Mastori */
+int guest_playing(void);                /* sdk/faintear.c: 0, 1 Faintear, 2 Onion Mastori, 3 Niigi */
+const char *story_of(void);             /* the same: whose scenes, "FAI" */
 void SH4_CALL f_8C180B64(Sh4Ctx *c);    /* start talk(script) */
 #define AFTER_ST2  0x100                /* the talks after the second and fourth boss, which the game never calls */
 #define AFTER_ST4  0x101
@@ -140,6 +148,7 @@ static int s_wide;                      /* letters to a line: 19 double-width on
 static char s_line[ROWS][64];
 static int s_len[ROWS], s_row;          /* in letters */
 static char s_face[8];
+static int s_all_names;                 /* a guest's talk: whoever has no portrait is named */
 static Page s_now;
 static int s_voice;                     /* joins the page its first letter lands on; -1 = none */
 
@@ -218,10 +227,10 @@ static void english(const char *t, const char *e)
 static int lead(int c) { return (c >= 0x81 && c < 0xA0) || (c >= 0xE0 && c < 0xFD); }
 static void face_tag(const char *tag, int num)
 {
-    static const char *const kind[7][2] = { { "FACE_EXE", "EF" }, { "FACE_CRU", "CF" }, { "FACE_IMI", "FF" }, { "FACE_NEW", "@N" }, { "FACE_END_EXE", "EFE" }, { "FACE_END_CRU", "CFE" }, { "FACE_FAI", "@O" } };
+    static const char *const kind[9][2] = { { "FACE_ONI", "@I" }, { "FACE_NII", "@G" }, { "FACE_EXE", "EF" }, { "FACE_CRU", "CF" }, { "FACE_IMI", "FF" }, { "FACE_NEW", "@N" }, { "FACE_END_EXE", "EFE" }, { "FACE_END_CRU", "CFE" }, { "FACE_FAI", "@O" } };
     int i;
-    for (i = 0; i < 7; i++) if (!strcmp(tag, kind[i][0])) {
-        strcpy(s_face, i == 1 && num > 14 ? "@C" : i == 2 && num > FF_LAST ? "@F" : kind[i][1]);
+    for (i = 0; i < 9; i++) if (!strcmp(tag, kind[i][0])) {
+        strcpy(s_face, i == 3 && num > 14 ? "@C" : i == 4 && num > FF_LAST ? "@F" : kind[i][1]);
         i = (int)strlen(s_face);
         s_face[i] = (char)('0' + num / 10); s_face[i + 1] = (char)('0' + num % 10); s_face[i + 2] = 0;
         return;
@@ -264,7 +273,7 @@ static void scene_script(int file, const uint8_t *p, const char *en, int from, i
             int name = !named && p[0] == 0x81 && p[1] == 0x79;
             const char *e = field;
             if (field) while (*e && *e != '|' && *e != '\r' && *e != '\n') e++;
-            if (name && !has_face && p[2] == 0x83 && p[3] == 0x94) {        /* the Ver'mith: no portrait, so say who */
+            if (name && !has_face && (s_all_names || (p[2] == 0x83 && p[3] == 0x94))) {        /* the Ver'mith: no portrait, so say who */
                 strcpy(s_face, "@B");
                 if (field) english(field, e); else japanese(p + 2, q - 2);
                 letters(g_alt ? ":" : "\x81\x46", 1);
@@ -311,11 +320,12 @@ static int build(int id)
     int names = 0, k;
     if (!SH4_IS_RAM(play) || !SH4_IS_RAM(talk) || RD32(play + 0xAC) != 2) return 0;
     who = RD32(play + 44) != 0;
-    if (who && faintear_playing()) who = 3;
-    w = who == 3 ? "FAI" : who ? "CRU" : "EXE";
+    if (who && guest_playing()) who = guest_playing() == 1 ? 3 : 4;
+    s_all_names = who == 4;
+    w = who >= 3 ? story_of() : who ? "CRU" : "EXE";
     if (id == AFTER_ST2) id = who ? 34 : 4;
     else if (id == AFTER_ST4) id = who ? 0xFF : 12;
-    for (i = 0; i < sizeof s_map / sizeof *s_map; i++) if (s_map[i].id == id && (s_map[i].who == who || (s_map[i].who == 2 && who != 3))) m = &s_map[i];
+    for (i = 0; i < sizeof s_map / sizeof *s_map; i++) if (s_map[i].id == id && (s_map[i].who == who || (s_map[i].who == 2 && who < 3))) m = &s_map[i];
     if (!m) return 0;
     for (p = m->scenes; *p && names < FILES; names++) {
         for (k = 0; *p && *p != ' ' && *p != ':'; ) name[names][k++] = *p++;
@@ -328,7 +338,7 @@ static int build(int id)
     clip_stop(CLIP_VOICE);
     close_all();
     s_pages = 0; s_wide = g_alt ? 34 : 19;
-    strcpy(s_face, who == 3 ? "@O00" : who ? "CF00" : "EF00");
+    strcpy(s_face, who == 4 ? "@B" : who == 3 ? "@O00" : who ? "CF00" : "EF00");
     s_out = RD32(talk + 4 * SCRIPT); s_end = s_out + ROOM;
     if (!SH4_IS_RAM(s_out) || !SH4_IS_RAM(s_end)) return 0;
     outs("~ST;\r\n~WO;\r\n");
@@ -412,7 +422,7 @@ static void portrait(uint16_t *o, char kind, int num)   /* 128 x 256, RGB565 */
     Entry *e = (Entry *)malloc(80 * sizeof *e);
     Tim *t = (Tim *)calloc(1, sizeof *t);
     char name[32];
-    int fd = plat_file_open_override("ENHANCED\\SCENE\\FACES.BIN"), n, i, x, y;
+    int fd = plat_file_open_override("ENHANCED\\SCENE\\FACES.BIN"), n, i, x, y, ours = kind == 'I' || kind == 'G';
     strcpy(name, kind == 'C' ? "CRU\\CUT_CF00.TM2" : kind == 'O' ? "OFAI\\CUT_OF00.TM2" : kind == 'F' ? "FAI\\CUT_FF00.TM2" : "OTHER\\CUT_NF00.TM2");
     n = (int)strlen(name) - 6;
     name[n] = (char)('0' + num / 20); name[n + 1] = (char)('0' + num / 2 % 10);
@@ -420,14 +430,14 @@ static void portrait(uint16_t *o, char kind, int num)   /* 128 x 256, RGB565 */
     if (e && t && fd >= 0) {
         n = ggx_table(fd, e, 80);
         for (i = 0; i < n; i++) if (!strcmp(e[i].name, name)) break;
-        if (i < n && tim_load(t, fd, &e[i]) && t->w == 128 && t->h == 128)
+        if (ours ? guest_face(t, kind == 'I' ? 'O' : 'N', num) : i < n && tim_load(t, fd, &e[i]) && t->w == 128 && t->h == 128)
             for (y = 0; y < 256; y++) for (x = 0; x < 128; x++) {
                 int c[3] = { 0, 0, 0 }, dx, dy, k;
                 for (dy = 0; dy < 2; dy++) for (dx = 0; dx < 2; dx++) {     /* between four texels, a quarter off each way */
                     int sx = (x - 1 + 2 * dx) >> 1, sy = (y - 1 + 2 * dy) >> 1, w = (((x & 1) ^ dx) ? 3 : 1) * (((y & 1) ^ dy) ? 3 : 1), at;
                     uint32_t v;
                     sx = sx < 0 ? 0 : sx > 63 ? 63 : sx; sy = sy < 0 ? 0 : sy > 127 ? 127 : sy;
-                    at = sy * 128 + (num & 1) * 64 + sx;
+                    at = ours ? sy * 64 + sx : sy * 128 + (num & 1) * 64 + sx;
                     v = t->pal[t->bits == 4 ? (at & 1 ? t->pix[at >> 1] >> 4 : t->pix[at >> 1] & 15) : t->pix[at]];
                     for (k = 0; k < 3; k++) c[k] += (int)(v >> (16 - 8 * k) & 255) * w;
                 }
@@ -487,7 +497,7 @@ void h_play_frame(Sh4Ctx *c, Sh4Fn original)            /* 8C194FE0: each frame 
         s_was = busy;
     }
     if (s_wait && !busy) { WR32(s_wait, 2); s_wait = 0; }
-    if (faintear_playing()) {
+    if (guest_playing()) {
         uint32_t play = RD32(PLAY_DATA);
         int i;
         for (i = 0; i < 4; i++) if (RD32(play + 40) == s_timed[i].stage && RD32(play + 0xAC) == 2 && RD32(play + 12) == 1) {

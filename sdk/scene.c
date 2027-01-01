@@ -246,12 +246,31 @@ static int entry(Tim *t, const char *name)
     for (i = 0; i < s->faces; i++) if (!strcmp(s->face[i].name, name)) return tim_load(t, s->face_fd, &s->face[i]);
     return 0;
 }
+/* The guests' are in archives of their own (tools/enhanced/story.py): one to a file, P00.TM2 and on. */
+int guest_face(Tim *t, char who, int num)               /* who: 'O' Onion Mastori, 'N' Niigi */
+{
+    Entry e[16];
+    char name[] = "P00.TM2";
+    int i, n, ok = 0, fd = plat_file_open_override(who == 'O' ? "ENHANCED\\SCENE\\ONI.BIN" : "ENHANCED\\SCENE\\NII.BIN");
+    if (fd < 0) return 0;
+    name[1] = (char)('0' + num / 10); name[2] = (char)('0' + num % 10);
+    n = ggx_table(fd, e, 16);
+    for (i = 0; i < n; i++) if (!strcmp(e[i].name, name)) ok = tim_load(t, fd, &e[i]) && t->bits == 8 && t->w == 64 && t->h == 128;
+    plat_file_close(fd);
+    return ok;
+}
 static void face(const char *tag, int num)
 {
     static const char *const kind[][2] = { { "FACE_EXE", "EXE\\CUT_EF" }, { "FACE_CRU", "CRU\\CUT_CF" }, { "FACE_FAI", "OFAI\\CUT_OF" }, { "FACE_IMI", "FAI\\CUT_FF" },
         { "FACE_NEW", "OTHER\\CUT_NF" }, { "FACE_END_EXE", "EXE\\CUT_EFE" }, { "FACE_END_CRU", "CRU\\CUT_CFE" } };
     char name[32];
     int i;
+    if (!strcmp(tag, "FACE_ONI") || !strcmp(tag, "FACE_NII")) {
+        free(s->portrait.data); s->portrait.data = 0;
+        if (!guest_face(&s->portrait, tag[5], num)) { free(s->portrait.data); s->portrait.data = 0; }
+        s->face_half = 0; s->face_a = 0;
+        return;
+    }
     for (i = 0; i < 7; i++) if (!strcmp(tag, kind[i][0])) {
         strcpy(name, kind[i][1]);
         i = (int)strlen(name);

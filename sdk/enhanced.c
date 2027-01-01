@@ -221,6 +221,8 @@ void h_main_menu(Sh4Ctx *c, Sh4Fn original)
 int scene_play(const char *who, const char *name);
 int scene_available(const char *who, const char *name);
 int faintear_playing(void);             /* sdk/faintear.c: she is character 1 to the game */
+int guest_playing(void);                /* she, or one of the guests */
+const char *story_of(void);             /* whose scenes then */
 void talk_reset(void);                  /* sdk/talk.c: the talks during a stage */
 
 void h_game_start(Sh4Ctx *c, Sh4Fn original)
@@ -229,7 +231,7 @@ void h_game_start(Sh4Ctx *c, Sh4Fn original)
     talk_reset();
     if (SH4_IS_RAM(play) && RD32(play + 0xAC) == 2) {
         uint32_t stage = RD32(play + 40), state = RD32(play + 12);
-        const char *who = faintear_playing() ? "FAI" : RD32(play + 44) ? "CRU" : "EXE";
+        const char *who = guest_playing() ? story_of() : RD32(play + 44) ? "CRU" : "EXE";
         char name[] = "ST0_OP";
         name[2] = (char)('0' + stage);
         if (stage >= 1 && stage <= 5 && (state == 0 || state == 2) && scene_available(who, name)) {
@@ -249,7 +251,7 @@ void h_ending(Sh4Ctx *c, Sh4Fn original)
 {
     uint32_t e = RD32(ENDING), play = RD32(PLAY_DATA);
     if (SH4_IS_RAM(e) && SH4_IS_RAM(play) && !RD32(e + 8) && !RD32(e + 0xD8)) {
-        const char *who = faintear_playing() ? "FAI" : RD32(play + 44) ? "CRU" : "EXE", *name = RD32(play + 0xF4) ? "T_END" : "N_END";
+        const char *who = guest_playing() ? story_of() : RD32(play + 44) ? "CRU" : "EXE", *name = RD32(play + 0xF4) ? "T_END" : "N_END";
         if (scene_available(who, name)) {
             call(c, f_8C18C880, 0, 0, 0);
             talk_reset();

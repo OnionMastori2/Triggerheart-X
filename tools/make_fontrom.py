@@ -9,6 +9,7 @@ The story scenes' text is in DATA00.BIN, next to the program (scripts from ~ST; 
 
 Usage: make_fontrom.py <1ST_READ.BIN> <host_test> <font.ttc> <out.c>
 """
+import glob
 import subprocess, sys, re, os
 from PIL import Image, ImageDraw, ImageFont
 binp, host, font, out = sys.argv[1:5]
@@ -29,6 +30,8 @@ for r in ('０９', 'ＡＺ', 'ａｚ', 'ぁん', 'ァヶ'): chars |= {chr(c) fo
 # The PS2 version's talks during a stage and with the last boss (sdk/talk.c), written with this font:
 chars |= set('“”…♪々〝〟・一万丈三上下不世中丸久乗了争事二人今介仕付代以仮会伝伴位体何余使例侵信個倒備傷僚優元先光入全兵再出分切別制刺前力加助動勝化厄反収叩可台各合同向吹周命問器回困圧地型堅境増墜壊士声変外多大夫奥奴好妹姉始姫威嬉子学守安完定実容密対射少局居屈展崩布帰度弋弱強当形役待後必応念怒怖思急性恐悟悪惜想意感態慮成我戦所手抜捕掘探接換損撃撤操攻放故散数敵料方旗明星時暇最末本材束来析枢楽構様機次歓止正武死残殖気決流準潰火灰為無照状狙獲現理環生用甲留番痛発的目相看真着知石砲破私空突端筈答精約素終結絶考者耐聞能脱腕自致艦良落蝕行街表装裕複要見覚観解触言計許詮話誇説調識負貸赤赦超転辱迎近返追退送逃通速進遂遊運過達違遠適避邪部開間闘限随集離雪青面頼題顔願飛飽駄高魔鹵黙！（）０１２？～')
 chars |= set('　、。「」【】ぁあいぅうえぉおかがきぎくぐけげこごさしじすずせそただちっつてでとどなにぬねのはばぱふぶへぺほまみめもゃやょよらりるれろわをんァアィイゥェエォカガキクグケゲコサジスセゼソタチッツテデトドナニノハバパヒピフブマミモュョラリルロワンヴー交他任似但住作倍停億兆共処初到労勘勢原名吸味囲在奪女妙嫌存差巻建引張彼従惑戒投抗持捻掃推揃援教族早曲服栄歪殆況消滅激点然物球界異症癖直眺確程種等築紛細経苦茶製褒討記認誰請警護貴質起跪路蹴身辺込逆逐途造連遅道遺量録除雑頑額類魚－３４６ＨＴ')       # Faintear's talks
+for path in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'english', 'story', '*_ja.txt')):      # the guests' talks
+    chars |= {c for line in open(path, encoding='utf8') if line[0] not in '#[' for c in line if ord(c) > 0x7F}
 chars |= set('ハードディスクメモリユニット本体電源切画面黒白')       # sdk/xbox_text.c
 chars |= set('　、。・ー！？「」（）【】％＋－／：～＞＜○×※→←↑↓')
 def code(c):

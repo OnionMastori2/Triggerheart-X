@@ -1,0 +1,258 @@
+# Onion Mastori's story. "[SCENE]" begins a scene or a talk (what each is: tools/enhanced/story.py).
+# "Name mood: text" is one text box; "@picture", "@music" and "@flash" go with the box after them.
+[ST1_OP]
+@music EXE_OP
+@picture onitopia
+Onion unseen: (Last level. One heart left. Don't blink, Onion...)
+@flash
+Onion unseen: Whoa! The ground shook! ...Game over?! That one doesn't count!
+Onion unseen: Huh? The hill outside Onitopia split open. That hole wasn't there this morning.
+Onion unseen: Something's shining down there. A robot? No, it's hollow. It's a suit!
+Onion unseen: It even has room for ears. That settles it. I'm trying it on.
+@music EXE_N1
+@picture onion_alarm
+Onion shock: Whoa, it closed by itself! There's a screen in here. Lots of blinking dots...
+Onion shock: Wait. The dots are those lights in the sky. And they're getting closer.
+Onion shock: They're heading for the city! What are those things?
+Onion shock: They're eating everything they touch... and building more of themselves!
+Onion sad: If they get past the city, Onitopia is next.
+Onion sad: ...There are people down there. And I'm the one with the suit.
+Onion fight: If I hide, who's going to stop them?
+Onion wonder: Okay, weapons, weapons... What does this button do?
+@flash
+Onion shock: Bubbles?!
+Onion wonder: ...Hey, that boulder's gone. Those are some really good bubbles!
+@music EXE_N2
+@picture onion_fly
+Onion happy: Okay. Bubbles it is. Onion Mastori, launching! ...Which button is launch?
+
+[ST1_1]
+Onion happy: I'm flying! I'm really flying! Left is left, up is up. Just like a game!
+Onion: (Except it's not a game. So no continues this time.)
+Ver'mith: Unregistered unit. Origin unknown. Pilot is... furry.
+Ver'mith: Irrelevant. Remove it.
+
+[ST1_4]
+Onion shock: That's a big one. Bosses always have a weak spot, right?
+Onion fight: There! The glowing part! It's always the glowing part!
+
+[ST1_9]
+Onion happy: I did it! Did anybody see that?! ...Nobody? Aww.
+The Copy: What's this? A stuffed toy in armor?
+Onion shock: I'm a fox! Who are you? Are you with those machines?
+The Copy angry: I'm the strongest one here. Let me show you!
+
+[ST1_13]
+The Copy: Hmph. You're sturdier than you look. I'm bored now.
+Onion shock: Wait! What do you all want with this place?!
+Onion sad: ...She's gone. She looked like a person. But she's fighting for them?
+
+[ST2_OP]
+@music EXE_N2
+@picture city_red
+Onion sad: The city already looks like this... How did they spread so fast?
+Onion sad: I don't even know what I'm fighting. Where they came from. How many there are.
+Onion fight: I need to find somebody who knows.
+
+[ST2_1]
+Niigi bold: Hey! Fluffy! Behind you!
+Onion shock: Waah! ...Th-thanks! Wait, did you just hit it with a halo?
+Niigi: Three halos. Niigi Gorgeous Blue. Don't wear it out.
+Onion happy: I'm Onion Mastori! Do you know what these things are?
+Niigi: The Ver'mith. They swallow a world, open a gate, and move on to the next one.
+Onion shock: The next one? You mean this isn't the first?
+Niigi soft: Not even close. I walk between worlds, kid. I've seen what they leave behind.
+
+[ST2_6]
+Niigi: There's a master core at the center, holding it all together. Break that and they stop.
+Onion fight: So that's the final boss. Then let's go together!
+Niigi: You found that suit this morning, and you want to go to the center?
+Onion sad: I'm scared. But they'll still be here if I go home.
+Niigi cheer: ...Ha! Good answer. OK! Try to keep up, partner!
+
+[ST3_OP]
+@music EXE_VA
+@picture vermith
+Ver'mith: Two cores lost. Cause: one fox, one human. This was not calculated.
+Ver'mith: The fox's machine is older than our records of this planet.
+Ver'mith: Then take it. Take the pilot, too. Everything here will become a part of us.
+Ver'mith: Send the red unit again.
+@music EXE_OP
+@picture duo_day
+Onion wonder: Niigi, is that a real cat on your back?
+Niigi: Real enough to be mad at you if you pull its tail.
+Onion: I'd never! ...Why do you travel between worlds, anyway?
+Niigi soft: I'm looking for someone. My senpai. He's always one world ahead of me.
+Onion wonder: Is he here?
+Niigi soft: No clue. But I can't face him if I walked past a world that needed help.
+Onion happy: Then after we win, I'll help you look!
+Niigi cheer: ...You're a good kid. Eyes front. Here they come.
+
+[ST3_1]
+Exelica shock: Unknown units! State who you are, or I'll fire!
+Onion shock: Don't shoot! We're the good guys! I'm Onion, and this is Niigi!
+Exelica: A fox...? Father told me that foxes on Earth don't talk.
+Onion happy: They do in Onitopia! That's where I'm from!
+Niigi: You're a Triggerheart. You've been fighting them for longer than any of us.
+Exelica happy: Yes. I'm Exelica. My sister Crueltear is up ahead. Please, help us!
+
+[ST3_2]
+Niigi bold: I'll keep the small ones busy. The big one's yours, Onion!
+Onion shock: Me?! ...Okay. Glowing part, glowing part...
+
+[ST3_5]
+Onion happy: We're a great team! High five!
+The Copy: You again, stuffed toy. And you brought friends.
+Onion fight: Still a fox! Why are you helping them? They're wrecking everything!
+The Copy angry: Because I'm a weapon. Weapons fight. What else is there?
+
+[ST3_8]
+The Copy annoyed: Tch! That's not fair, all of you at once!
+Onion sad: She sounded kind of sad, didn't she?
+Niigi soft: You noticed too. Somebody's pulling her strings.
+
+[ST4_OP]
+@music EXE_OP
+@picture crueltear
+Crueltear happy: So you're the ones who helped Exelica. Thank you. I'm Crueltear.
+Onion happy: Onion Mastori! I found a suit in a hill!
+Crueltear: ...In a hill. The Ver'mith have been digging up old machines. They missed one.
+Onion happy: Lucky me!
+@picture duo_dusk
+Niigi: Here's the plan. The gate feeds the core. We go in before it opens all the way.
+Onion: And the girl in red? If someone's controlling her, we should help her.
+Crueltear happy: ...That's a kind thing to say about an enemy. All right. If we can.
+
+[ST4_1]
+Onion wonder: You two came here from another planet, right? Why fight so hard for this one?
+Exelica happy: Because our home is here now. Our family is, too.
+Onion happy: Yeah. Mine's in Onitopia. So I get it.
+
+[ST4_2]
+Niigi bold: You all go on ahead. Onion and I will catch up!
+Onion shock: That's the line people say right before something bad happens!
+Niigi: Not when I say it.
+
+[ST4_6]
+Onion sad: (The suit's full of dents, and my arms are tired. But I've still got bubbles.)
+Onion fight: One more stage. Let's finish this!
+
+[ST5_OP]
+@music EXE_N2
+@picture onion_storm
+Onion fight: There it is. The center.
+Onion: This morning my biggest problem was a game I couldn't beat.
+Niigi: Having second thoughts?
+Onion happy: Nope. I just hope I remembered to save.
+@picture duo_storm
+Niigi bold: Ha! OK! All units, charge!
+
+[ST5_1]
+Onion shock: They're coming from everywhere!
+Niigi bold: Good! That means we're going the right way!
+Ver'mith: Fox. You have come far enough. We will speak to you.
+Onion shock: Who said that?! Where are you?
+Ver'mith: Everywhere you look. We are the Ver'mith. You are one. We are all.
+Ver'mith: Go home. You will be consumed last. This is a generous offer.
+Onion fight: That's a terrible offer!
+
+[ST5_2]
+Onion fight: Move it! We've got somewhere to be!
+
+[ST5_3]
+The Copy: This is as far as you go, fox.
+Onion happy: Hey! You got it right!
+The Copy angry: ...Shut up. Fight me.
+Onion sad: I don't want to. But I'm not turning around, either.
+
+[ST5_4]
+Crueltear fight: We'll hold the others back! Go!
+
+[ST5_5]
+The Copy hurt: I'm not finished yet!
+Niigi bold: Onion, now!
+
+[ST5_6]
+The Copy hurt: Why... do you keep looking at me like that...?
+Onion sad: Because that thing on your forehead is hurting you. Isn't it?
+Niigi soft: A control core. That's the string they've been pulling.
+
+[N_BS_OP1]
+Exelica shock: The master core! It's taking control of her!
+The Copy hurt: Aaaaah!!
+
+[N_BS_OP2]
+Niigi: It's using her as a shield. Rotten to the end.
+Onion fight: Hang on in there! I'm going to get you out!
+Ver'mith: She is not yours to take. She is a part. You will all be parts.
+Onion shock: Why?! Why do you have to eat everything?
+Ver'mith: A world alone is small. It ends. Inside us, nothing ends.
+Onion fight: Inside you, nobody laughs, or plays, or goes home for dinner!
+Ver'mith: Those things are not needed.
+Onion fight: They're the only things that are! I won't let you have Onitopia. Or anyone!
+Ver'mith: Then be consumed first, small one.
+Onion fight: Here goes everything!
+
+[N_BS_ED1]
+Ver'mith: Error... Error. We are all. We cannot lose... to one...
+Onion fight: I was never just one. That's why you lost.
+
+[N_BS_ED2]
+The Copy soft: ...It's quiet. I can't hear its voice anymore.
+Onion happy: You're free! Come on, let's get out of here!
+The Copy soft: Too late for that. Go. This place is coming down.
+
+[N_BS_ED3]
+Onion sad: But...!
+Niigi bold: Onion! We have to go, now!
+The Copy soft: ...Not a bad fight. Fox.
+
+[N_END]
+@music EXE_ED1
+@picture duo_dusk
+Exelica happy: The gate is closed. The Ver'mith have stopped moving, everywhere.
+Onion sad: We won. So why doesn't it feel like it?
+Niigi soft: Because you wanted to save everybody. That never goes away.
+@picture town
+Niigi: But look down there. The lights are coming back on. You did that.
+Onion: ...Yeah. We did.
+@picture family
+Crueltear happy: Father is making dinner. There's room for two more at the table.
+Onion happy: Is there dessert?
+Exelica happy: There is now!
+@picture onitopia_night
+Onion fight: (Next time, I'll be faster. Next time, I'll save everyone.)
+
+[T_BS_ED1]
+Ver'mith: Error... Error. We are all. We cannot lose... to one...
+Onion fight: I was never just one. That's why you lost.
+The Copy soft: Hey, fox. Can you hear me?
+Onion happy: You're okay! And you sound different!
+The Copy soft: The core's gone from my head. But the gate is still open.
+The Copy soft: I'll take what's left of them through and shut it behind me.
+Onion sad: Then we won't see you again!
+The Copy: You asked why I was helping them. Nobody ever asked me that before.
+The Copy: So this time I'm choosing for myself.
+Onion fight: ...Then catch! It's my handheld. I'm stuck on the last level.
+The Copy annoyed: What am I supposed to do with this?
+Onion happy: Beat it! And then bring it back!
+The Copy: ...You're so weird. Go on, get out of here!
+
+[T_END]
+@music EXE_ED2
+@picture duo_day
+Exelica happy: It's peaceful again. It's hard to believe it was only one day.
+Niigi: Well, that's my cue. There's another world out there, and he might be in it.
+Onion shock: But I said I'd help you look!
+Niigi soft: You've got a home to look after. Not everybody does. Hold on to it.
+Niigi cheer: Besides, partners don't say goodbye. See you, Onion!
+Onion happy: See you, Niigi! Tell the cat I said bye!
+@picture onitopia_night
+Onion: ...And then it got quiet. Until one night, a few weeks later.
+Onion shock: The suit's blinking! A signal? It's coming from really far away...
+Onion shock: Is it the Ver'mith?!
+Onion wonder: No, wait... It's a high score?!
+@flash
+@picture onion_night
+Onion happy: ...She beat the last level!
+Onion fight: Suit! Warm up the bubbles. I've got a record to take back!

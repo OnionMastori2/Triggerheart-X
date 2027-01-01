@@ -22,6 +22,7 @@ import zlib
 
 import faintear
 import ninja
+import story
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALE = 0.54                                        # her 50 units to the Triggerhearts' 25
@@ -417,6 +418,73 @@ def pictures(disc, own):
     return out
 
 
+def few(p, w, h):
+    """a picture in 256 colours, for story.py: (width, height, palette, pixels)"""
+    def halves(box):                                # median cut
+        q = max(range(3), key=lambda k: max(c[k] for c in box) - min(c[k] for c in box))
+        box.sort(key=lambda c: c[q])
+        return box[:len(box) // 2], box[len(box) // 2:]
+    boxes = [[c[:3] for c in p]]
+    size = lambda b: len(b) * max(max(c[k] for c in b) - min(c[k] for c in b) for k in range(3))
+    while len(boxes) < 256:
+        b = max(boxes, key=size)
+        if not size(b):
+            break
+        boxes.remove(b)
+        boxes += halves(b)
+    palette = [tuple(sum(c[k] for c in b) // len(b) for k in range(3)) for b in boxes]
+    near = {}
+    out = bytearray()
+    for c in p:
+        c = c[:3]
+        if c not in near:
+            near[c] = min(range(len(palette)), key=lambda i: sum((a - b) ** 2 for a, b in zip(palette[i], c)))
+        out.append(near[c])
+    return w, h, bytes(v for c in palette for v in c) + bytes(768 - 3 * len(palette)), bytes(out)
+
+
+def for_story(disc):
+    """her portraits (calm, bold, cheer, soft) and the pictures with her in them"""
+    drawings = {n: picture(next(iter(archive(disc.read("BIG_%02d.HAR" % n)).values()))) for n in (18, 19, 42, 50, 59)}
+    portraits = []
+    for n, box, high, low in ((18, (200, 40, 330, 660, 742), (90, 200, 230), (226, 250, 255)), (19, (200, 40, 330, 660, 742), (240, 130, 40), (255, 236, 170)),
+                              (59, (130, 330, 330, 660, 852), (250, 200, 60), (255, 250, 214)), (42, (190, 270, 330, 660, 764), None, None)):
+        if high:                                    # off the paper as a whole, or her white cap goes with it
+            w = box[4] // 2
+            p = lift(cut(drawings[n], (0, 0, 2 * w, 1024, box[4]), w, 512), w, 512)
+            at = lambda x, y: p[y * w + x]
+            left, top, wide = box[0] / 2, box[1] / 2, box[2] / 2 / 64
+        else:
+            p = cut(drawings[n], box, 128, 256)
+            at = lambda x, y: p[y * 128 + x]
+            left, top, wide = 0, 0, 2
+        small = []
+        for y in range(128):
+            for x in range(64):
+                c = [0, 0, 0]
+                behind = [(high[q] * (127 - y) + low[q] * y) // 127 for q in range(3)] if high else (0, 0, 0)
+                for a in range(9):
+                    v = at(int(left + (x + (a % 3 + 0.5) / 3) * wide), int(top + (y + (a // 3 + 0.5) / 3) * wide))
+                    for q in range(3):
+                        c[q] += (v[q] * v[3] + behind[q] * (255 - v[3])) // 255
+                small.append(tuple(v // 9 for v in c))
+        p = small
+        portraits.append(few(p, 64, 128))
+    own, out = story.ours(), {}
+
+    def put(name, behind, n, box, w, left):
+        out[name] = story.over(story.rgb(own[story.OURS[behind]]), lift(cut(drawings[n], box, w, 448), w, 448), w, 448, left)
+    put("duo_day", "duo_day", 18, (0, 10, 742, 900, 742), 370, 300)
+    put("duo_dusk", "duo_dusk", 19, (0, 10, 742, 900, 742), 370, 300)
+    put("duo_storm", "duo_storm", 19, (0, 10, 742, 900, 742), 370, 310)
+    put("niigi_city", "city", 18, (0, 10, 742, 900, 742), 370, 210)
+    put("niigi_storm", "storm", 18, (0, 10, 742, 900, 742), 370, 60)
+    put("niigi_dusk", "dusk", 19, (0, 10, 742, 900, 742), 370, 60)
+    put("niigi_fly", "sky", 50, (0, 0, 622, 800, 622), 348, 150)
+    out["senpai"] = bytearray(v for c in cut(drawings[42], (0, 250, 764, 535, 764), 640, 448) for v in c[:3])
+    return portraits, out
+
+
 def dome(files, w, h, slide, zoom, tilt, top):
     """the cat's umbrella, w x h, lit as the game adds it up: [(r, g, b, a)]; slide 0 to 1 moves its pattern"""
     m = chunks(files["nii1_bar.nj"])[b"NJCM"]
@@ -551,6 +619,7 @@ def main():
     data = faintear.pack(out)
     with open(os.path.join(to, "NIIGI.BIN"), "wb") as f:
         f.write(data)
+    story.build(sys.argv[2], for_story(disc))
     print("NIIGI.BIN  %.1f MB. Rebuild the project so that it goes on the disc image." % (len(data) / 1e6))
 
 
