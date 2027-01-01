@@ -43,7 +43,7 @@ No game data belongs in the repository. The extracted disc, the recompiled code 
 ## Credits
 
 - Niigi Gorgeous Blue and Shikigami no Shiro II: Alfa System. Nothing of that game is in this repository.
-- Onion Mastori: character by OnionMastori2; his voice clips are from the MUGEN character Pororo by GTFoxN6Y0899, who is fine with this use.
+- Onion Mastori: character by Onion Mastori.
 - Warashi, for the game. The English translation is a fan patch credited in its executable to Josh (hasnopants).
 - Team-Resurgent for RXDK. The recompiler and SDK layer come from CCS-Tomoyo-X.
 - Noto Sans CJK JP (SIL Open Font License), for the stand-in console font.
@@ -60,7 +60,7 @@ Then rebuild. Options > AUDIO TYPE gets STEREO / ENHANCED and MONAURAL / ENHANCE
 
 Faintear can be chosen on the character select screen (all modes): right of Crueltear, or left of Exelica. She has her own model, animations and pictures, her own laser (LASER F), speed, bomb and voice. Enemies are tougher against her, as on the PS2, and she has her own stage clear pictures and place in the rankings. Which scores are hers is kept in a small save of its own (`FAINTEAR.DAT`); without the extras they show as Crueltear's. In Story Mode she has her own story: scenes, talks and both endings, in Japanese with our English translation. The PS2's short prologue stage isn't ported; its two talks are shown before Stage 1.
 
-A fourth character comes with the extras: **Onion Mastori**, a guest of this port and OnionMastori2's own character. He is two to the left of Exelica on the select screen, in every mode. His weapon, BUBBLE, takes after the bubble shot of Radirgy: large bubbles go straight up and cling to an enemy, wearing it away, while small ones drift out to the sides and burst. He is a little quicker than the others. He has his own model, pictures, voice and place in the rankings, and flies with Faintear's motions, which is why he needs the PS2 disc's files. His model and pictures are made by code in `tools/onion`.
+A fourth character comes with the extras: **Onion Mastori**, a guest of this port and Onion Mastori's own character. He is two to the left of Exelica on the select screen, in every mode. His weapon, BUBBLE, takes after the bubble shot of Radirgy: large bubbles go straight up and cling to an enemy, wearing it away, while small ones drift out to the sides and burst. He is a little quicker than the others. He has his own model, pictures, voice and place in the rankings, and flies with Faintear's motions, which is why he needs the PS2 disc's files. His model and pictures are made by code in `tools/onion`.
 
 A fifth character, **Niigi Gorgeous Blue** from *Shikigami no Shiro II*, needs your own Dreamcast disc of that game as well (the folder with the .gdi):
 
